@@ -17,7 +17,7 @@
      "year": "2026"
     },
     "pdf": "v1-ai-agent-foundations.pdf",
-    "pages": 192,
+    "pages": 158,
     "chapters": 17,
     "has_readme": true
    },
@@ -36,7 +36,7 @@
      "year": "2026"
     },
     "pdf": "v2-rag-context-rerank.pdf",
-    "pages": 92,
+    "pages": 74,
     "chapters": 11,
     "has_readme": true
    },
@@ -55,7 +55,7 @@
      "keywords": "AI Agent, enterprise, engineering"
     },
     "pdf": "v3-agent-engineering.pdf",
-    "pages": 92,
+    "pages": 75,
     "chapters": 11,
     "has_readme": true
    },
@@ -74,7 +74,7 @@
      "keywords": "AI Agent, enterprise, engineering"
     },
     "pdf": "v4-agent-enterprise-cases.pdf",
-    "pages": 85,
+    "pages": 65,
     "chapters": 11,
     "has_readme": true
    }
@@ -96,7 +96,7 @@
      "keywords": "推理部署, 量化, 算子融合, TensorRT, LLM, 性能优化"
     },
     "pdf": "v1-intro.pdf",
-    "pages": 158,
+    "pages": 146,
     "chapters": 28,
     "has_readme": true
    },
@@ -113,7 +113,7 @@
      "keywords": "GPU, CUDA, GEMM, 卷积, FlashAttention, roofline, Nsight, 算子融合"
     },
     "pdf": "v2-compute.pdf",
-    "pages": 94,
+    "pages": 90,
     "chapters": 14,
     "has_readme": true
    },
@@ -130,7 +130,7 @@
      "keywords": "量化, PTQ, QAT, FP8, INT4, GPTQ, AWQ, SmoothQuant, 剪枝, 低秩分解, 蒸馏"
     },
     "pdf": "v3-precision.pdf",
-    "pages": 96,
+    "pages": 86,
     "chapters": 15,
     "has_readme": true
    },
@@ -147,7 +147,7 @@
      "keywords": "计算图, 算子融合, TensorRT, TVM, MLIR, torch.compile, PagedAttention, vLLM"
     },
     "pdf": "v4-engine.pdf",
-    "pages": 88,
+    "pages": 82,
     "chapters": 14,
     "has_readme": true
    }
@@ -170,7 +170,7 @@
      "pdf": "v1-beginner.pdf"
     },
     "pdf": "v1-beginner.pdf",
-    "pages": 214,
+    "pages": 212,
     "chapters": 20,
     "has_readme": true
    },
@@ -188,7 +188,7 @@
      "pdf": "v2-color-science.pdf"
     },
     "pdf": "v2-color-science.pdf",
-    "pages": 214,
+    "pages": 211,
     "chapters": 12,
     "has_readme": true
    },
@@ -206,7 +206,7 @@
      "pdf": "v3-hdr-tech.pdf"
     },
     "pdf": "v3-hdr-tech.pdf",
-    "pages": 224,
+    "pages": 216,
     "chapters": 12,
     "has_readme": true
    }
@@ -236,7 +236,7 @@
      ]
     },
     "pdf": "v1-intro.pdf",
-    "pages": 91,
+    "pages": 79,
     "chapters": 14,
     "has_readme": true
    },
@@ -261,7 +261,7 @@
      ]
     },
     "pdf": "v2-pro.pdf",
-    "pages": 539,
+    "pages": 387,
     "chapters": 35,
     "has_readme": true
    }
@@ -301,7 +301,7 @@
      "pages": 77
     },
     "pdf": "v1-beginner.pdf",
-    "pages": 77,
+    "pages": 80,
     "chapters": 14,
     "has_readme": true
    },
@@ -338,7 +338,7 @@
      "pages": 79
     },
     "pdf": "v2-cloth.pdf",
-    "pages": 79,
+    "pages": 66,
     "chapters": 12,
     "has_readme": true
    },
@@ -375,7 +375,7 @@
      "pages": 64
     },
     "pdf": "v3-hair.pdf",
-    "pages": 64,
+    "pages": 56,
     "chapters": 10,
     "has_readme": true
    },
@@ -413,7 +413,7 @@
      "pages": 111
     },
     "pdf": "v4-sss.pdf",
-    "pages": 112,
+    "pages": 116,
     "chapters": 22,
     "has_readme": true
    },
@@ -450,7 +450,7 @@
      "pages": 111
     },
     "pdf": "v5-spectral.pdf",
-    "pages": 126,
+    "pages": 109,
     "chapters": 20,
     "has_readme": true
    },
@@ -524,7 +524,7 @@
      "pages": 58
     },
     "pdf": "v7-voxel.pdf",
-    "pages": 58,
+    "pages": 50,
     "chapters": 9,
     "has_readme": true
    },
@@ -561,7 +561,7 @@
      "pages": 71
     },
     "pdf": "v8-wave-optics.pdf",
-    "pages": 71,
+    "pages": 76,
     "chapters": 10,
     "has_readme": true
    },
@@ -599,7 +599,7 @@
      "pages": 94
     },
     "pdf": "v9-reservoir.pdf",
-    "pages": 94,
+    "pages": 95,
     "chapters": 15,
     "has_readme": true
    },
@@ -636,7 +636,7 @@
      "blurb": "距离场把几何换成一个标量函数：每个点存到最近表面的距离，符号表示在里还是在外。这个替换让求交变成求零点、让布尔运算变成取最小值、让圆角与变形变成一次加法。\n这本书从距离函数的定义讲起，经解析 SDF、布尔与平滑组合、光线步进与法线、软阴影与环境光遮蔽，到体积渲染与锥追踪全局光照，最后讲网格怎么转成 SDF、怎么压缩与怎么接进路径追踪器。"
     },
     "pdf": "v10-sdf.pdf",
-    "pages": 95,
+    "pages": 98,
     "chapters": 18,
     "has_readme": true
    },
@@ -673,7 +673,7 @@
      "blurb": "这本书假设你只记得中学物理：速度、力、欧姆定律、左手定则。从这些出发，一步一步推到麦克斯韦方程组，中间不跳步，每引入一个新量都先说清它要解决什么问题。\n路线是：运动与力、功与能、电荷与库仑定律、电场与电势、电流与电路、磁场与安培环路、电磁感应与电感，然后补上矢量分析（梯度、散度、旋度与两个积分定理），最后用位移电流把四个方程补齐，并从中解出电磁波。"
     },
     "pdf": "v11-physics.pdf",
-    "pages": 230,
+    "pages": 200,
     "chapters": 28,
     "has_readme": true
    }
@@ -730,7 +730,7 @@
      "cover_accent": "#8FBEDC"
     },
     "pdf": "v1-intro.pdf",
-    "pages": 139,
+    "pages": 132,
     "chapters": 10,
     "has_readme": true
    },
@@ -782,7 +782,7 @@
      "cover_accent": "#C0ACF5"
     },
     "pdf": "v2-foundations.pdf",
-    "pages": 146,
+    "pages": 134,
     "chapters": 10,
     "has_readme": true
    },
@@ -834,7 +834,7 @@
      "cover_accent": "#6FD3C0"
     },
     "pdf": "v3-latent.pdf",
-    "pages": 147,
+    "pages": 138,
     "chapters": 10,
     "has_readme": true
    },
@@ -886,7 +886,7 @@
      "cover_accent": "#F3A6C1"
     },
     "pdf": "v4-video.pdf",
-    "pages": 139,
+    "pages": 132,
     "chapters": 10,
     "has_readme": true
    },
@@ -938,7 +938,7 @@
      "cover_accent": "#A7AEF7"
     },
     "pdf": "v5-jepa.pdf",
-    "pages": 127,
+    "pages": 120,
     "chapters": 9,
     "has_readme": true
    },
@@ -990,7 +990,7 @@
      "cover_accent": "#E4B763"
     },
     "pdf": "v6-spatial.pdf",
-    "pages": 145,
+    "pages": 142,
     "chapters": 10,
     "has_readme": true
    }
@@ -1056,7 +1056,7 @@
      "back_title_short": "入门篇"
     },
     "pdf": "v1-basics.pdf",
-    "pages": 147,
+    "pages": 144,
     "chapters": 13,
     "has_readme": true
    },
@@ -1117,7 +1117,7 @@
      "back_title_short": "进阶篇"
     },
     "pdf": "v2-practice.pdf",
-    "pages": 141,
+    "pages": 140,
     "chapters": 12,
     "has_readme": true
    },
@@ -1178,7 +1178,7 @@
      "back_title_short": "专业篇"
     },
     "pdf": "v3-theory.pdf",
-    "pages": 128,
+    "pages": 123,
     "chapters": 11,
     "has_readme": true
    }
@@ -1254,7 +1254,7 @@
      }
     },
     "pdf": "v1-intro.pdf",
-    "pages": 200,
+    "pages": 201,
     "chapters": 18,
     "has_readme": true
    },
@@ -1325,7 +1325,7 @@
      }
     },
     "pdf": "v2-system.pdf",
-    "pages": 278,
+    "pages": 282,
     "chapters": 21,
     "has_readme": true
    }
@@ -1345,7 +1345,7 @@
      "toc_sections": true
     },
     "pdf": "v1-beginner.pdf",
-    "pages": 119,
+    "pages": 116,
     "chapters": 23,
     "has_readme": true
    },
@@ -1359,7 +1359,7 @@
      "year": "2026"
     },
     "pdf": "v2-intermediate.pdf",
-    "pages": 200,
+    "pages": 195,
     "chapters": 18,
     "has_readme": true
    },
@@ -1373,7 +1373,7 @@
      "year": "2026"
     },
     "pdf": "v3-deep.pdf",
-    "pages": 59,
+    "pages": 56,
     "chapters": 6,
     "has_readme": true
    }
@@ -1398,7 +1398,7 @@
      "backcover": "backcover.jpg"
     },
     "pdf": "v1-beginner.pdf",
-    "pages": 366,
+    "pages": 177,
     "chapters": 25,
     "has_readme": true
    },
@@ -1418,7 +1418,7 @@
      "backcover": "backcover.jpg"
     },
     "pdf": "v2-advanced.pdf",
-    "pages": 171,
+    "pages": 149,
     "chapters": 12,
     "has_readme": true
    },
@@ -1438,7 +1438,7 @@
      "backcover": "backcover.jpg"
     },
     "pdf": "v3-editing.pdf",
-    "pages": 184,
+    "pages": 88,
     "chapters": 12,
     "has_readme": true
    }
@@ -1472,7 +1472,7 @@
      "keywords": "C++, 插件系统, 动态库, 事件总线, 钩子, 组件化"
     },
     "pdf": "v1-basics.pdf",
-    "pages": 142,
+    "pages": 128,
     "chapters": 12,
     "has_readme": true
    },
@@ -1501,7 +1501,7 @@
      "keywords": "微内核, 扩展点, 事件总线, 进程隔离, 渲染服务, 插件架构"
     },
     "pdf": "v2-architecture.pdf",
-    "pages": 147,
+    "pages": 118,
     "chapters": 11,
     "has_readme": true
    },
@@ -1530,7 +1530,7 @@
      "keywords": "组件模板, 契约包, 持续集成, 代码签名, 灰度发布, 可观测性"
     },
     "pdf": "v3-engineering.pdf",
-    "pages": 145,
+    "pages": 122,
     "chapters": 11,
     "has_readme": true
    },
@@ -1559,7 +1559,7 @@
      "keywords": "设计模式, 创建型, 结构型, 行为型, 软件设计, C++"
     },
     "pdf": "v4-patterns.pdf",
-    "pages": 238,
+    "pages": 201,
     "chapters": 23,
     "has_readme": true
    }
@@ -1588,7 +1588,7 @@
      ]
     },
     "pdf": "v1-intro.pdf",
-    "pages": 156,
+    "pages": 141,
     "chapters": 15,
     "has_readme": true
    },
@@ -1612,7 +1612,7 @@
      ]
     },
     "pdf": "v2-pro.pdf",
-    "pages": 359,
+    "pages": 322,
     "chapters": 28,
     "has_readme": true
    }
@@ -1634,7 +1634,7 @@
      "toc_sections": false
     },
     "pdf": "v1-intro.pdf",
-    "pages": 243,
+    "pages": 164,
     "chapters": 22,
     "has_readme": true
    },
@@ -1651,7 +1651,7 @@
      "toc_sections": false
     },
     "pdf": "v2-basics.pdf",
-    "pages": 232,
+    "pages": 142,
     "chapters": 11,
     "has_readme": true
    },
@@ -1668,7 +1668,7 @@
      "toc_sections": false
     },
     "pdf": "v3-pretrain.pdf",
-    "pages": 220,
+    "pages": 139,
     "chapters": 12,
     "has_readme": true
    },
@@ -1685,7 +1685,7 @@
      "toc_sections": false
     },
     "pdf": "v4-architecture.pdf",
-    "pages": 200,
+    "pages": 126,
     "chapters": 10,
     "has_readme": true
    },
@@ -1702,7 +1702,7 @@
      "toc_sections": false
     },
     "pdf": "v5-alignment.pdf",
-    "pages": 212,
+    "pages": 139,
     "chapters": 12,
     "has_readme": true
    },
@@ -1719,7 +1719,7 @@
      "toc_sections": false
     },
     "pdf": "v6-safety.pdf",
-    "pages": 201,
+    "pages": 131,
     "chapters": 12,
     "has_readme": true
    },
@@ -1736,7 +1736,7 @@
      "toc_sections": false
     },
     "pdf": "v7-inference.pdf",
-    "pages": 202,
+    "pages": 132,
     "chapters": 10,
     "has_readme": true
    },
@@ -1753,7 +1753,7 @@
      "toc_sections": false
     },
     "pdf": "v8-apps.pdf",
-    "pages": 200,
+    "pages": 141,
     "chapters": 10,
     "has_readme": true
    },
@@ -1770,7 +1770,7 @@
      "toc_sections": false
     },
     "pdf": "v9-multimodal.pdf",
-    "pages": 191,
+    "pages": 121,
     "chapters": 9,
     "has_readme": true
    },
@@ -1787,7 +1787,7 @@
      "toc_sections": false
     },
     "pdf": "v10-systems.pdf",
-    "pages": 190,
+    "pages": 124,
     "chapters": 8,
     "has_readme": true
    },
@@ -1804,7 +1804,7 @@
      "toc_sections": false
     },
     "pdf": "v11-interpret.pdf",
-    "pages": 190,
+    "pages": 120,
     "chapters": 8,
     "has_readme": true
    }
@@ -1833,7 +1833,7 @@
      "blurb": "这一册不写公式，把强化学习的每个词放回它要解决的问题里，再把今天还在用的方向走一遍：从老虎机、Atari、AlphaGo，到推荐、芯片、机器人、大模型对齐、推理训练、多智能体与具身智能。读完能看懂一条技术新闻在说什么，也知道每个新名词大概在哪一格。"
     },
     "pdf": "v1-concepts.pdf",
-    "pages": 377,
+    "pages": 235,
     "chapters": 21,
     "has_readme": true
    },
@@ -1857,7 +1857,7 @@
      "blurb": "这一册把概念变成能跑的程序。从 CartPole 开始，自己写环境，用表格学会走路，再换成神经网络，一路做到 PPO。所有曲线都是真跑出来的，失败的实验也留在书里。"
     },
     "pdf": "v2-hands-on.pdf",
-    "pages": 280,
+    "pages": 189,
     "chapters": 19,
     "has_readme": true
    },
@@ -1881,7 +1881,7 @@
      "blurb": "这一册回到公式，把贝尔曼方程、策略梯度、广义优势估计和裁剪目标一层层推下来，同时给出可以对照的实现。每个算法都放回它要解决的麻烦里，既不神化也不省略。"
     },
     "pdf": "v3-algorithms.pdf",
-    "pages": 271,
+    "pages": 168,
     "chapters": 20,
     "has_readme": true
    },
@@ -1905,7 +1905,7 @@
      "blurb": "这一册把强化学习用到语言模型上。偏好如何变成奖励，PPO 在千亿参数上遇到什么麻烦，DPO 怎样把强化学习化简成分类，可验证奖励又为什么让推理能力变得可以训练。"
     },
     "pdf": "v4-llm.pdf",
-    "pages": 246,
+    "pages": 153,
     "chapters": 19,
     "has_readme": true
    }
@@ -1972,7 +1972,7 @@
      "toc_sections": true
     },
     "pdf": "v1-intro.pdf",
-    "pages": 109,
+    "pages": 104,
     "chapters": 12,
     "has_readme": true
    },
@@ -2034,7 +2034,7 @@
      "toc_sections": true
     },
     "pdf": "v2-math.pdf",
-    "pages": 117,
+    "pages": 112,
     "chapters": 12,
     "has_readme": true
    },
@@ -2096,7 +2096,7 @@
      "toc_sections": true
     },
     "pdf": "v3-rigid.pdf",
-    "pages": 137,
+    "pages": 131,
     "chapters": 12,
     "has_readme": true
    },
@@ -2158,7 +2158,7 @@
      "toc_sections": true
     },
     "pdf": "v4-deform.pdf",
-    "pages": 152,
+    "pages": 146,
     "chapters": 12,
     "has_readme": true
    },
@@ -2220,7 +2220,7 @@
      "toc_sections": true
     },
     "pdf": "v5-fluid.pdf",
-    "pages": 110,
+    "pages": 105,
     "chapters": 13,
     "has_readme": true
    },
@@ -2282,7 +2282,7 @@
      "toc_sections": true
     },
     "pdf": "v6-particle.pdf",
-    "pages": 132,
+    "pages": 124,
     "chapters": 11,
     "has_readme": true
    },
@@ -2344,7 +2344,7 @@
      "toc_sections": true
     },
     "pdf": "v7-gpu.pdf",
-    "pages": 122,
+    "pages": 116,
     "chapters": 11,
     "has_readme": true
    },
@@ -2406,7 +2406,7 @@
      "toc_sections": true
     },
     "pdf": "v8-diff.pdf",
-    "pages": 145,
+    "pages": 136,
     "chapters": 12,
     "has_readme": true
    }
@@ -2457,7 +2457,7 @@
      "blurb": "从黑体辐射到单光子，再到自旋、隧穿、全同粒子与测量之争，把量子力学的实验基础一块块拆开，最后换成数学的写法。"
     },
     "pdf": "v2-foundations.pdf",
-    "pages": 106,
+    "pages": 107,
     "chapters": 20,
     "has_readme": true
    },
@@ -2526,7 +2526,7 @@
      "blurb": "噪声是量子计算最硬的墙。从稳定子、表面码到玻色码、魔术态蒸馏、解码器与整机架构，附 2023 年以来的实验进展。"
     },
     "pdf": "v5-qec.pdf",
-    "pages": 81,
+    "pages": 80,
     "chapters": 15,
     "has_readme": true
    },
@@ -2549,7 +2549,7 @@
      "blurb": "密钥为什么安全，代价是什么。诱骗态、测量设备无关、量子存储、纠缠纯化、卫星与网络标准，还有后量子密码的迁移。"
     },
     "pdf": "v6-network.pdf",
-    "pages": 77,
+    "pages": 76,
     "chapters": 15,
     "has_readme": true
    }
@@ -2585,7 +2585,7 @@
      ]
     },
     "pdf": "v1-beginner.pdf",
-    "pages": 325,
+    "pages": 260,
     "chapters": 30,
     "has_readme": true
    },
@@ -2616,7 +2616,7 @@
      ]
     },
     "pdf": "v2-theory.pdf",
-    "pages": 236,
+    "pages": 186,
     "chapters": 22,
     "has_readme": true
    },
@@ -2647,7 +2647,7 @@
      ]
     },
     "pdf": "v3-practice.pdf",
-    "pages": 239,
+    "pages": 245,
     "chapters": 24,
     "has_readme": true
    }
@@ -2669,7 +2669,7 @@
      "toc_sections": false
     },
     "pdf": "v1-intro.pdf",
-    "pages": 81,
+    "pages": 77,
     "chapters": 8,
     "has_readme": true
    },
@@ -2686,7 +2686,7 @@
      "toc_sections": true
     },
     "pdf": "v2-math.pdf",
-    "pages": 142,
+    "pages": 139,
     "chapters": 7,
     "has_readme": true
    },
@@ -2703,7 +2703,7 @@
      "toc_sections": true
     },
     "pdf": "v3-body.pdf",
-    "pages": 94,
+    "pages": 87,
     "chapters": 4,
     "has_readme": true
    },
@@ -2720,7 +2720,7 @@
      "toc_sections": true
     },
     "pdf": "v4-recon.pdf",
-    "pages": 83,
+    "pages": 79,
     "chapters": 5,
     "has_readme": true
    },
@@ -2737,7 +2737,7 @@
      "toc_sections": true
     },
     "pdf": "v5-face-hand.pdf",
-    "pages": 109,
+    "pages": 105,
     "chapters": 7,
     "has_readme": true
    },
@@ -2754,7 +2754,7 @@
      "toc_sections": true
     },
     "pdf": "v6-frontier.pdf",
-    "pages": 86,
+    "pages": 81,
     "chapters": 5,
     "has_readme": true
    }
@@ -2766,7 +2766,7 @@
    {
     "dir": "book",
     "bookjson": {},
-    "pdf": "v1-photography-book.pdf",
+    "pdf": "photography-book.pdf",
     "pages": 104,
     "chapters": 20,
     "has_readme": false
@@ -2792,7 +2792,7 @@
      "back_tags": "神经元　·　感知机　·　卷积网络　·　可视化<br>归因　·　探针　·　电路　·　叠加　·　稀疏自编码器"
     },
     "pdf": "v1-seeing-the-black-box.pdf",
-    "pages": 181,
+    "pages": 122,
     "chapters": 19,
     "has_readme": true
    },
@@ -2812,7 +2812,7 @@
      "back_tags": "特征方向　·　叠加　·　字典学习　·　跨层转码器<br>注意力电路　·　因果干预　·　自动归因"
     },
     "pdf": "v2-features-circuits.pdf",
-    "pages": 127,
+    "pages": 86,
     "chapters": 13,
     "has_readme": true
    },
@@ -2832,7 +2832,7 @@
      "back_tags": "线性探针　·　相似度　·　本征维度　·　概念几何<br>因果追踪　·　世界模型　·　多模态　·　普适性"
     },
     "pdf": "v3-geometry-of-representation.pdf",
-    "pages": 119,
+    "pages": 79,
     "chapters": 11,
     "has_readme": true
    },
@@ -2852,7 +2852,7 @@
      "back_tags": "忠实性　·　评测　·　审计　·　探针监控<br>欺骗检测　·　模型编辑　·　人机沟通　·　法规"
     },
     "pdf": "v4-limits-of-explanation.pdf",
-    "pages": 105,
+    "pages": 69,
     "chapters": 11,
     "has_readme": true
    }
@@ -2883,7 +2883,7 @@
      ]
     },
     "pdf": "v1-beginner.pdf",
-    "pages": 178,
+    "pages": 216,
     "chapters": 11,
     "has_readme": true
    },
@@ -2909,7 +2909,7 @@
      ]
     },
     "pdf": "v2-mastery.pdf",
-    "pages": 211,
+    "pages": 260,
     "chapters": 12,
     "has_readme": true
    }
@@ -2941,7 +2941,7 @@
      "toc_depth": 2
     },
     "pdf": "v1-intro.pdf",
-    "pages": 143,
+    "pages": 113,
     "chapters": 13,
     "has_readme": true
    },
@@ -2968,7 +2968,7 @@
      "toc_depth": 2
     },
     "pdf": "v2-theory.pdf",
-    "pages": 126,
+    "pages": 103,
     "chapters": 12,
     "has_readme": true
    }
