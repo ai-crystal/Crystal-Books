@@ -236,7 +236,7 @@
      ]
     },
     "pdf": "v1-intro.pdf",
-    "pages": 79,
+    "pages": 90,
     "chapters": 14,
     "has_readme": true
    },
@@ -261,7 +261,7 @@
      ]
     },
     "pdf": "v2-pro.pdf",
-    "pages": 387,
+    "pages": 404,
     "chapters": 35,
     "has_readme": true
    }
@@ -1787,7 +1787,7 @@
      "toc_sections": false
     },
     "pdf": "v10-systems.pdf",
-    "pages": 124,
+    "pages": 125,
     "chapters": 8,
     "has_readme": true
    },
@@ -2686,7 +2686,7 @@
      "toc_sections": true
     },
     "pdf": "v2-math.pdf",
-    "pages": 139,
+    "pages": 140,
     "chapters": 7,
     "has_readme": true
    },
