@@ -40,6 +40,49 @@
   var catById = {};
   CATS.forEach(function (c) { catById[c.id] = c; });
 
+  /* ---------- 主题切换 ---------- */
+
+  var THEMES = [
+    { id: 'paper', name: '纸白', sw: 'linear-gradient(135deg,#f7f4ee 0%,#f7f4ee 48%,#a4742a 52%,#d9a441 100%)' },
+    { id: 'night', name: '夜幕', sw: 'linear-gradient(135deg,#0e1219 0%,#0e1219 48%,#e0b056 52%,#f6d58a 100%)' },
+    { id: 'sky', name: '晴空', sw: 'linear-gradient(135deg,#eaf2fb 0%,#eaf2fb 48%,#2b6cb0 52%,#63a4e0 100%)' },
+    { id: 'sun', name: '暖阳', sw: 'linear-gradient(135deg,#fdf6e3 0%,#fdf6e3 48%,#c2761a 52%,#f0a83c 100%)' }
+  ];
+  var THEME_KEY = 'cb-theme';
+  var THEME_META = { paper: '#f7f4ee', night: '#0e1219', sky: '#eaf2fb', sun: '#fdf6e3' };
+
+  function currentTheme() {
+    var t = document.documentElement.getAttribute('data-theme');
+    return THEMES.some(function (x) { return x.id === t; }) ? t : 'paper';
+  }
+
+  function applyTheme(id) {
+    document.documentElement.setAttribute('data-theme', id);
+    try { localStorage.setItem(THEME_KEY, id); } catch (e) {}
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEME_META[id] || THEME_META.paper);
+    var box = document.getElementById('themes');
+    if (!box) return;
+    box.querySelectorAll('.theme-btn').forEach(function (b) {
+      b.setAttribute('aria-checked', b.getAttribute('data-theme') === id ? 'true' : 'false');
+    });
+  }
+
+  function renderThemes() {
+    var box = document.getElementById('themes');
+    if (!box) return;
+    box.innerHTML = THEMES.map(function (t) {
+      return '<button class="theme-btn" type="button" role="radio" data-theme="' + t.id + '"' +
+        ' title="' + esc(t.name) + '" aria-label="' + esc(t.name) + '" aria-checked="false"' +
+        ' style="--sw:' + t.sw + '"></button>';
+    }).join('');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('.theme-btn') : null;
+      if (b) applyTheme(b.getAttribute('data-theme'));
+    });
+    applyTheme(currentTheme());
+  }
+
   /* ---------- 公共：分类导航 ---------- */
 
   function renderChips() {
@@ -236,6 +279,7 @@
 
   /* ---------- 启动 ---------- */
 
+  renderThemes();
   renderChips();
   renderFooter();
   if (PAGE.mode === 'home') renderHome(); else renderCategory();

@@ -10,8 +10,9 @@
 - 双击仓库根目录的 **`更新站点.bat`**；
 - 或命令行：`python tools/sitegen/update_site.py`。
 
-脚本依次做三件事：重建页数快照 → 生成 5 个页面 → 有变化就 `git commit` 并推送。
-页数直接读各册 `output/*.pdf`，所以不用手工改数字；没变化时不会产生空提交。
+脚本依次做三件事：重建内部快照 → 生成 5 个页面 → 有变化就 `git commit` 并推送。
+快照里的页数只供 `check_pages.py` / `scan_pages.py` 诊断使用，**页面不展示页数**；
+没变化时不会产生空提交。
 
 其他开关：`--dry-run` 只看会改哪些文件，`--no-push` 只提交不推送。
 
@@ -35,14 +36,24 @@ powershell -ExecutionPolicy Bypass -File tools\sitegen\install_task.ps1 -Time "2
 ## 文件
 
 - `spec.py`：系列与分册清单（名称、副标题、简介、主题色、站点地址、分册顺序与书名/一句话）
+- `reviewed.json`：人工审核清单，条目格式 `<系列名或仓库目录名>-v<册号>`（册号从 1 起）
 - `make_inventory.py`：扫描各册 `book.json` 与 PDF，写 `inventory.json` 快照
 - `gen.py`：读取 spec / book.json / PDF，算出每册标题、页数、章数
 - `site_copy.py`：站点文案（系列介绍、副标题、单册一句话）
-- `template_new.html`：页面骨架
+- `template_new.html`：页面骨架（顶栏、主题切换、宠物挂载点、脚本顺序）
 - `build_site.py`：数据组装 + 输出 `index.html` 与四个分类页
+- `sync_pet.py`：把 `assets/pet/angel.svg` 同步进 `assets/pet.js` 的 `PET_SVG`
 - `check_new.py`：报告磁盘上有、spec 里没有的系列/分册
 - `check_copy.py` / `check_pages.py` / `scan_pages.py` / `diff_books.py`：核对用的辅助脚本
 - `update_site.py`：一键更新（快照 → 生成 → 提交 → 推送）
+
+## 前端资源
+
+- `assets/site.css`：四套主题（`paper` / `night` / `sky` / `sun`）与全部版式，主题变量挂在 `html[data-theme]`
+- `assets/site.js`：数据渲染、主题切换（`localStorage['cb-theme']`）、搜索与目录
+- `assets/pet.js`：小天使宠物；SVG 源文件是 `assets/pet/angel.svg`，改完素材后运行 `python tools/sitegen/sync_pet.py`
+- `assets/fx.js`：星点、视差、卡片光晕、回到顶部
+- 改了 `assets/site.js` 记得同时改 `template_new.html` 里的 `?v=N`，避免浏览器用旧缓存
 
 ## 注意
 

@@ -214,6 +214,7 @@ def main():
     home_main = '''  <section class="hero">
     <div class="hero-media"><img src="assets/hero.jpg" alt="" fetchpriority="high"></div>
     <div class="hero-veil"></div>
+    <div class="hero-aurora" aria-hidden="true"><i></i><i></i></div>
     <div class="hero-inner wrap">
       <p class="eyebrow"><span>CRYSTAL BOOKS</span><i></i><span>DR. DEZEMING</span></p>
       <h1><span class="line">一座可以走进去的</span><span class="line big">技术<em>书库</em></span></h1>

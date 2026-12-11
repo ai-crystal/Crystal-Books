@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="paper">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,8 +10,16 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ai-crystal.github.io/Crystal-Books/assets/hero.jpg">
 <meta name="author" content="Dr. Dezeming">
-<meta name="theme-color" content="#f8f6f1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f8f6f1'/%3E%3Cpath d='M16 5 25 16 16 27 7 16Z' fill='none' stroke='%23a4742a' stroke-width='1.4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23a4742a'/%3E%3Cpath d='M16 6 25 16 16 26 7 16Z' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('cb-theme');
+    if (/^(paper|night|sky|sun)$/.test(t || '')) document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-page="__MODE__" data-cat="__CAT__">
@@ -22,7 +30,10 @@
     <span class="brand-name">CRYSTAL BOOKS<small>技术书库</small></span>
   </a>
   <nav class="chips" id="chips" aria-label="分类导航"></nav>
+  <div class="nav-tools">
+    <div class="themes" id="themes" role="radiogroup" aria-label="页面风格"></div>
 __SEARCH__
+  </div>
 </header>
 
 <main>
@@ -49,12 +60,15 @@ __MAIN__
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
 
+<div class="pet" id="pet"></div>
+
 <script>
 window.PAGE = { mode: "__MODE__", cat: "__CAT__" };
 window.CATEGORIES = __CATS__;
 window.BOOK_DATA = __DATA__;
 </script>
-<script src="assets/site.js?v=3"></script>
+<script src="assets/site.js?v=4"></script>
+<script src="assets/pet.js"></script>
 <script src="assets/fx.js" defer></script>
 </body>
 </html>
