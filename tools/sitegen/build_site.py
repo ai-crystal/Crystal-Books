@@ -238,6 +238,27 @@ def main():
     </div>
   </section>
 
+  <section class="guide" id="guide" aria-labelledby="guide-title">
+    <div class="wrap">
+      <div class="guide-inner">
+        <header class="guide-head">
+          <p class="sec-kicker">导览 · GUIDE</p>
+          <h2 id="guide-title">怎么用这座书库</h2>
+          <p class="guide-note">四步找到想读的书。第一次来，可以点“开始导览”，跟着高亮框走一遍。</p>
+          <button class="cta guide-start" type="button" data-tour-start aria-haspopup="dialog">开始导览
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+          </button>
+        </header>
+        <ol class="guide-steps">
+          <li><span class="gs-n">01</span><div><h3>选类目</h3><p>顶部导航或首页“四类书目”，进入人工智能、算法软件、前沿科技、文娱。</p></div></li>
+          <li><span class="gs-n">02</span><div><h3>挑系列</h3><p>每个类目按系列列出，目录里点一下就跳到想看的系列。</p></div></li>
+          <li><span class="gs-n">03</span><div><h3>选册</h3><p>书卡上能看到册序和章数；带“已人工审核”的是人工校准过的。</p></div></li>
+          <li><span class="gs-n">04</span><div><h3>开读</h3><p>点“阅读”在新标签打开在线版；想离线读，就到 GitHub 仓库下载 PDF。</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <section class="sec wrap" id="collection">
     <header class="sec-head">
       <p class="sec-kicker">目录 · INDEX</p>

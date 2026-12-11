@@ -40,8 +40,8 @@ powershell -ExecutionPolicy Bypass -File tools\sitegen\install_task.ps1 -Time "2
 - `make_inventory.py`：扫描各册 `book.json` 与 PDF，写 `inventory.json` 快照
 - `gen.py`：读取 spec / book.json / PDF，算出每册标题、页数、章数
 - `site_copy.py`：站点文案（系列介绍、副标题、单册一句话）
-- `template_new.html`：页面骨架（顶栏、主题切换、宠物挂载点、脚本顺序）
-- `build_site.py`：数据组装 + 输出 `index.html` 与四个分类页
+- `template_new.html`：页面骨架（顶栏、导览按钮、主题切换、宠物挂载点、脚本顺序）
+- `build_site.py`：数据组装 + 输出 `index.html`（含首页「怎么用这座书库」说明卡片）与四个分类页
 - `sync_pet.py`：把 `assets/pet/angel.svg` 同步进 `assets/pet.js` 的 `PET_SVG`
 - `check_new.py`：报告磁盘上有、spec 里没有的系列/分册
 - `check_copy.py` / `check_pages.py` / `scan_pages.py` / `diff_books.py`：核对用的辅助脚本
@@ -53,6 +53,9 @@ powershell -ExecutionPolicy Bypass -File tools\sitegen\install_task.ps1 -Time "2
 - `assets/site.js`：数据渲染、主题切换（`localStorage['cb-theme']`）、搜索与目录
 - `assets/pet.js`：小天使宠物；SVG 源文件是 `assets/pet/angel.svg`，改完素材后运行 `python tools/sitegen/sync_pet.py`
 - `assets/fx.js`：星点、视差、卡片光晕、回到顶部
+- `assets/tour.js`：使用导览（分步高亮）。首次进入首页自动出现一次，之后用顶栏「导览」按钮或
+  首页说明卡片里的「开始导览」重看；看过一次记在 `localStorage['cb-tour-seen']`，
+  地址加 `?notour` 可关掉自动出现（自动化验收要加，否则拦截层会挡住点击）
 - 改了 `assets/site.js` 记得同时改 `template_new.html` 里的 `?v=N`，避免浏览器用旧缓存
 
 ## 注意

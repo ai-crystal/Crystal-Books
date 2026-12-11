@@ -20,7 +20,7 @@
   } catch (e) {}
 })();
 </script>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body data-page="category" data-cat="ai">
 <div id="top"></div>
@@ -31,6 +31,10 @@
   </a>
   <nav class="chips" id="chips" aria-label="分类导航"></nav>
   <div class="nav-tools">
+    <button class="tour-open" type="button" data-tour-start aria-haspopup="dialog" aria-label="使用导览">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2l-2 5.6-5.6 2 2-5.6z"/></svg>
+      <span>导览</span>
+    </button>
     <div class="themes" id="themes" role="radiogroup" aria-label="页面风格"></div>
   <label class="search">
     <input id="q" type="search" placeholder="搜索书名或系列" autocomplete="off" aria-label="搜索">
@@ -81,5 +85,6 @@ window.BOOK_DATA = [{"name":"大模型技术全景","chip":"大模型","subtitle
 <script src="assets/site.js?v=4"></script>
 <script src="assets/pet.js?v=2"></script>
 <script src="assets/fx.js" defer></script>
+<script src="assets/tour.js?v=1" defer></script>
 </body>
 </html>
