@@ -333,7 +333,7 @@ def make_readme(s):
     if s.get("single"):
         bi = book_info(s, "book")
         L += ["## 本册", "",
-              f"**{bi['title']}**，共 {len(bi['chapters'])} 章、{bi['pages'] or '—'} 页。",
+              f"**{bi['title']}**，共 {len(bi['chapters'])} 章。",
               f"在线阅读：[从第 1 章开始](book/chapters/ch01.md)　·　"
               f'<a href="output/{bi["pdf"]}" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>',
               ""]
@@ -349,16 +349,16 @@ def make_readme(s):
                 L.append(f"- [{t}](book/appendix/{f})")
         L += ["", "## 怎么读", ""] + [f"- {x}" for x in s["read"]]
     else:
+        # 分册表格不写页数：页数经常变，站点不再展示
         L += ["## 分册", "",
-              "| 册 | 书名 | 一句话 | 页数 | 在线阅读 | PDF |",
-              "| --- | --- | --- | ---: | --- | --- |"]
+              "| 册 | 书名 | 一句话 | 在线阅读 | PDF |",
+              "| --- | --- | --- | --- | --- |"]
         for i, d in enumerate(s["order"], 1):
             bi = book_info(s, d)
-            pages = bi["pages"] if bi["pages"] else "—"
             read = f"[阅读](books/{d}/README.md)"
             pdf = (f'<a href="output/{bi["pdf"]}" target="_blank" rel="noopener" data-router-ignore>下载</a>'
                    if bi["pdf"] else "—")
-            L.append(f"| {i:02d} | [{bi['title']}](books/{d}/README.md) | {bi['one']} | {pages} | {read} | {pdf} |")
+            L.append(f"| {i:02d} | [{bi['title']}](books/{d}/README.md) | {bi['one']} | {read} | {pdf} |")
         L += ["", "## 怎么读", ""] + [f"- {x}" for x in s["read"]]
 
     L += [
@@ -449,7 +449,7 @@ def make_book_readme(s, bi):
     L = [f"# {bi['title']}", ""]
     if bi["one"]:
         L += [f"> {bi['one']}", ""]
-    L += [intro, "", f"共 {len(bi['chapters'])} 章 · {bi['pages'] or '—'} 页", ""]
+    L += [intro, "", f"共 {len(bi['chapters'])} 章", ""]
     nav = "[从第 1 章开始](chapters/ch01.md)"
     if bi["pdf"]:
         nav += (f'　·　<a href="../../output/{bi["pdf"]}" target="_blank" rel="noopener" '

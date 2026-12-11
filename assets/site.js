@@ -53,9 +53,9 @@
   /* ---------- 首页 ---------- */
 
   function totals() {
-    var books = 0, pages = 0;
-    DATA.forEach(function (s) { books += s.books.length; pages += s.pages || 0; });
-    return { series: DATA.length, books: books, pages: pages, cats: CATS.length };
+    var books = 0;
+    DATA.forEach(function (s) { books += s.books.length; });
+    return { series: DATA.length, books: books, cats: CATS.length };
   }
 
   function renderStats() {
@@ -64,7 +64,6 @@
     stats.innerHTML =
       '<div><dt>系列</dt><dd>' + num(t.series) + '<small>SERIES</small></dd></div>' +
       '<div><dt>册数</dt><dd>' + num(t.books) + '<small>VOLUMES</small></dd></div>' +
-      '<div><dt>篇幅</dt><dd>' + num(t.pages) + '<small>PAGES</small></dd></div>' +
       '<div><dt>类目</dt><dd>' + num(t.cats) + '<small>FIELDS</small></dd></div>';
   }
 
@@ -116,7 +115,7 @@
 
   function bookCard(b, j, accent) {
     var cover = '<div class="book-cover"><span class="no">' + pad(j + 1) + '</span><span class="mark" aria-hidden="true"></span></div>';
-    var meta = b.pages ? '<span>' + num(b.pages) + ' 页</span>' : (b.chapters ? '<span>' + b.chapters + ' 章</span>' : '');
+    var meta = b.chapters ? '<span>' + b.chapters + ' 章</span>' : '';
     if (b.available) {
       return '<a class="book" data-j="' + j + '" href="' + esc(b.url) + '" target="_blank" rel="noopener" style="--accent:' + esc(accent) + '">' +
         cover +
@@ -153,7 +152,6 @@
           '<div>' +
             '<p class="series-kicker"><span class="dot"></span>SERIES ' + n +
               '<span class="sep"></span>' + s.books.length + ' 册' +
-              (s.pages ? '<span class="sep"></span>' + num(s.pages) + ' 页' : '') +
               (s.available ? '' : '<span class="soon">· 整理中</span>') +
             '</p>' +
             '<h2>' + esc(s.name) + '</h2>' +
@@ -174,8 +172,8 @@
     if (catHero) {
       catHero.style.setProperty('--catbg', bgUrl(cat.bg));
       catHero.style.setProperty('--c', cat.color);
-      var books = 0, pages = 0;
-      items.forEach(function (s) { books += s.books.length; pages += s.pages || 0; });
+      var books = 0;
+      items.forEach(function (s) { books += s.books.length; });
       catHero.innerHTML = '<div class="wrap">' +
         '<p class="cat-kicker">CATEGORY ' + pad(CATS.indexOf(cat) + 1) + ' · 目录</p>' +
         '<h1>' + esc(cat.name) + '</h1>' +
@@ -183,7 +181,6 @@
         '<p class="cat-meta">' +
           '<span><b>' + items.length + '</b> 个系列</span>' +
           '<span><b>' + books + '</b> 册书</span>' +
-          (pages ? '<span><b>' + num(pages) + '</b> 页</span>' : '') +
         '</p>' +
         '</div>';
     }

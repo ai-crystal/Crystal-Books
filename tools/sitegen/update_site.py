@@ -53,10 +53,10 @@ def main(argv):
     print(out)
     if r.returncode != 0:
         return 1
-    m = re.search(r"series (\d+) books (\d+) pages (\d+)", out)
-    books = pages = None
+    m = re.search(r"series (\d+) books (\d+)", out)
+    books = None
     if m:
-        books, pages = int(m.group(2)), int(m.group(3))
+        books = int(m.group(2))
 
     print("== 3/3 检查新增 / 改名")
     r = run([PY, os.path.join(HERE, "check_new.py")])
@@ -88,7 +88,7 @@ def main(argv):
 
     git("add", "-A")
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    stat = ("%d 册 / %s 页" % (books, format(pages, ","))) if books else "页面更新"
+    stat = ("%d 册" % books) if books else "页面更新"
     msg = "自动同步书稿：%s（%s）" % (stamp, stat)
     r = git("commit", "-m", msg)
     if r.returncode != 0:

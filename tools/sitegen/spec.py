@@ -554,7 +554,7 @@ SERIES = [
         "theme": "#23507a",
         "site": "https://dezeming.github.io/photography-book/",
         "repo": "",
-        "single": {"dir": "book", "pdf": "photography-book.pdf"},
+        "single": {"dir": "book", "pdf": "v1-photography-book.pdf"},
     },
 ]
 

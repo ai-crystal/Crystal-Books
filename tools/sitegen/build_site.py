@@ -106,7 +106,6 @@ def wash_for(lum, base=0.66, k=0.58, lo=0.18, hi=0.60):
 def build_data():
     series = []
     total_books = 0
-    total_pages = 0
     by_name = {s["name"]: s for s in gen.SERIES}
     used = set()
     gi = 0
@@ -124,23 +123,19 @@ def build_data():
             if s.get("single"):
                 bi = gen.book_info(s, "book")
                 url = site + "#/book/chapters/ch01" if available else ""
-                books.append(dict(title=bi["title"], one=bi["one"], pages=bi["pages"] or 0,
+                books.append(dict(title=bi["title"], one=bi["one"],
                                   chapters=len(bi["chapters"]), url=url, available=available))
-                pages = bi["pages"] or 0
             else:
-                pages = 0
                 for d in s["order"]:
                     bi = gen.book_info(s, d)
                     url = (site + "#/books/" + d + "/README") if available else ""
-                    books.append(dict(title=bi["title"], one=ONES.get((name, d), bi["one"]), pages=bi["pages"] or 0,
+                    books.append(dict(title=bi["title"], one=ONES.get((name, d), bi["one"]),
                                       chapters=len(bi["chapters"]), url=url, available=available))
-                    pages += bi["pages"] or 0
             total_books += len(books)
-            total_pages += pages
             series.append(dict(
                 name=s["name"], chip=CHIPS.get(s["name"], s["name"]), subtitle=SUBTITLES.get(s["name"], s["subtitle"]),
                 intro=INTROS.get(s["name"], s["intro"]), theme=s["theme"], site=site, repo=s.get("repo") or "",
-                available=available, pages=pages, books=books,
+                available=available, books=books,
                 cat=cat["id"], cat_name=cat["name"],
                 bg="assets/bg/%02d.jpg" % ((gi % 31) + 1),
                 wash=wash_for(bg_lum((gi % 31) + 1)),
@@ -150,14 +145,14 @@ def build_data():
     for name in by_name:
         if name not in used:
             print("WARN: uncategorized series", name)
-    return series, total_books, total_pages
+    return series, total_books
 
 
 TEMPLATE = open(os.path.join(HERE, "template_new.html"), encoding="utf-8").read()
 
 
 def main():
-    series, total_books, total_pages = build_data()
+    series, total_books = build_data()
     data = json.dumps(series, ensure_ascii=False, separators=(",", ":"))
     data = data.replace("</", "<\\/")
 
@@ -253,7 +248,7 @@ def main():
                 "Dr. Dezeming 的技术书稿合集，分为人工智能、算法软件技术、前沿科技与文娱四类。\n\n"
                 "在线访问：<https://ai-crystal.github.io/Crystal-Books/>\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
-    print("series", len(series), "books", total_books, "pages", total_pages)
+    print("series", len(series), "books", total_books)
 
 if __name__ == "__main__":
     main()

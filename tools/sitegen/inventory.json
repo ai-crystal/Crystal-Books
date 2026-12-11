@@ -236,8 +236,8 @@
      ]
     },
     "pdf": "v1-intro.pdf",
-    "pages": 90,
-    "chapters": 14,
+    "pages": 111,
+    "chapters": 16,
     "has_readme": true
    },
    {
@@ -730,7 +730,7 @@
      "cover_accent": "#8FBEDC"
     },
     "pdf": "v1-intro.pdf",
-    "pages": 132,
+    "pages": 131,
     "chapters": 10,
     "has_readme": true
    },
@@ -834,7 +834,7 @@
      "cover_accent": "#6FD3C0"
     },
     "pdf": "v3-latent.pdf",
-    "pages": 138,
+    "pages": 137,
     "chapters": 10,
     "has_readme": true
    },
@@ -886,7 +886,7 @@
      "cover_accent": "#F3A6C1"
     },
     "pdf": "v4-video.pdf",
-    "pages": 132,
+    "pages": 131,
     "chapters": 10,
     "has_readme": true
    },
@@ -990,7 +990,7 @@
      "cover_accent": "#E4B763"
     },
     "pdf": "v6-spatial.pdf",
-    "pages": 142,
+    "pages": 141,
     "chapters": 10,
     "has_readme": true
    }
@@ -1972,7 +1972,7 @@
      "toc_sections": true
     },
     "pdf": "v1-intro.pdf",
-    "pages": 104,
+    "pages": 103,
     "chapters": 12,
     "has_readme": true
    },
@@ -2034,7 +2034,7 @@
      "toc_sections": true
     },
     "pdf": "v2-math.pdf",
-    "pages": 112,
+    "pages": 111,
     "chapters": 12,
     "has_readme": true
    },
@@ -2158,7 +2158,7 @@
      "toc_sections": true
     },
     "pdf": "v4-deform.pdf",
-    "pages": 146,
+    "pages": 145,
     "chapters": 12,
     "has_readme": true
    },
@@ -2406,7 +2406,7 @@
      "toc_sections": true
     },
     "pdf": "v8-diff.pdf",
-    "pages": 136,
+    "pages": 135,
     "chapters": 12,
     "has_readme": true
    }
@@ -2669,7 +2669,7 @@
      "toc_sections": false
     },
     "pdf": "v1-intro.pdf",
-    "pages": 77,
+    "pages": 76,
     "chapters": 8,
     "has_readme": true
    },
@@ -2686,7 +2686,7 @@
      "toc_sections": true
     },
     "pdf": "v2-math.pdf",
-    "pages": 140,
+    "pages": 145,
     "chapters": 7,
     "has_readme": true
    },
@@ -2720,7 +2720,7 @@
      "toc_sections": true
     },
     "pdf": "v4-recon.pdf",
-    "pages": 79,
+    "pages": 78,
     "chapters": 5,
     "has_readme": true
    },
@@ -2737,7 +2737,7 @@
      "toc_sections": true
     },
     "pdf": "v5-face-hand.pdf",
-    "pages": 105,
+    "pages": 104,
     "chapters": 7,
     "has_readme": true
    },
@@ -2766,8 +2766,8 @@
    {
     "dir": "book",
     "bookjson": {},
-    "pdf": "photography-book.pdf",
-    "pages": 104,
+    "pdf": "v1-photography-book.pdf",
+    "pages": 95,
     "chapters": 20,
     "has_readme": false
    }
