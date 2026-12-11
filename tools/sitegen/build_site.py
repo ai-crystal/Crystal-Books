@@ -1,12 +1,49 @@
 # -*- coding: utf-8 -*-
 """生成 Crystal Books 首页：读取各系列 spec，输出单页站点。"""
-import sys, os, json, html
+import sys, os, json, html, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gen
 from site_copy import INTROS, SUBTITLES, ONES
 
 OUT = os.environ.get("CB_OUT", r"E:\Study\全部书籍内容整理")
+REVIEWED_FILE = os.path.join(HERE, "reviewed.json")
+
+
+def load_reviewed():
+    """读取人工审核清单，返回 {(系列名, 册序号从 0 开始)}。
+
+    清单条目写成 <系列名或仓库目录名>-v<册号>，册号从 1 开始。
+    """
+    if not os.path.exists(REVIEWED_FILE):
+        return set()
+    with open(REVIEWED_FILE, encoding="utf-8") as f:
+        entries = json.load(f).get("reviewed", [])
+    keys = {}
+    for s in gen.SERIES:
+        path = s["path"].rstrip("\\/")
+        for name in (s["name"], os.path.basename(path), os.path.basename(os.path.dirname(path))):
+            keys.setdefault(name, s)
+    out = set()
+    for entry in entries:
+        m = re.match(r"^(.*)-v(\d+)$", str(entry).strip())
+        if not m:
+            print("WARN: 审核清单条目格式应为 <系列>-v<册号>：", entry)
+            continue
+        name, vol = m.group(1).strip(), int(m.group(2))
+        s = keys.get(name)
+        if s is None:
+            print("WARN: 审核清单里找不到系列：", name)
+            continue
+        total = 1 if s.get("single") else len(s["order"])
+        if not 1 <= vol <= total:
+            print("WARN: 册号超出范围（共 %d 册）：%s" % (total, entry))
+            continue
+        out.add((s["name"], vol - 1))
+    return out
+
+
+REVIEWED = load_reviewed()
 
 CHIPS = {
     "从语言模型到智能体": "智能体",
@@ -124,13 +161,15 @@ def build_data():
                 bi = gen.book_info(s, "book")
                 url = site + "#/book/chapters/ch01" if available else ""
                 books.append(dict(title=bi["title"], one=bi["one"],
-                                  chapters=len(bi["chapters"]), url=url, available=available))
+                                  chapters=len(bi["chapters"]), url=url, available=available,
+                                  reviewed=(s["name"], 0) in REVIEWED))
             else:
-                for d in s["order"]:
+                for j, d in enumerate(s["order"]):
                     bi = gen.book_info(s, d)
                     url = (site + "#/books/" + d + "/README") if available else ""
                     books.append(dict(title=bi["title"], one=ONES.get((name, d), bi["one"]),
-                                      chapters=len(bi["chapters"]), url=url, available=available))
+                                      chapters=len(bi["chapters"]), url=url, available=available,
+                                      reviewed=(s["name"], j) in REVIEWED))
             total_books += len(books)
             series.append(dict(
                 name=s["name"], chip=CHIPS.get(s["name"], s["name"]), subtitle=SUBTITLES.get(s["name"], s["subtitle"]),
@@ -188,6 +227,14 @@ def main():
       <dl class="hero-stats" id="hero-stats"></dl>
     </div>
     <div class="scroll-cue"><i></i><span>SCROLL</span></div>
+  </section>
+
+  <section class="notice" aria-label="撰写方式">
+    <div class="wrap notice-inner">
+      <p class="notice-text">所有书籍均由 <b>AI 与人工共同撰写</b>；完成人工审核校准的书目会标记
+        <span class="ok-chip">已人工审核</span>。</p>
+      <p class="notice-count" id="reviewed-count"></p>
+    </div>
   </section>
 
   <section class="sec wrap" id="collection">
@@ -248,7 +295,7 @@ def main():
                 "Dr. Dezeming 的技术书稿合集，分为人工智能、算法软件技术、前沿科技与文娱四类。\n\n"
                 "在线访问：<https://ai-crystal.github.io/Crystal-Books/>\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
-    print("series", len(series), "books", total_books)
+    print("series", len(series), "books", total_books, "reviewed", len(REVIEWED))
 
 if __name__ == "__main__":
     main()

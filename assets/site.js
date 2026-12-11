@@ -109,12 +109,20 @@
       var t = totals();
       allNote.textContent = '共 ' + t.series + ' 个系列、' + t.books + ' 册书，按类目列出。点任意一行直接进入该系列的目录。';
     }
+
+    var rv = document.getElementById('reviewed-count');
+    if (rv) {
+      var n = 0;
+      DATA.forEach(function (s) { s.books.forEach(function (b) { if (b.reviewed) n++; }); });
+      rv.textContent = n ? '目前已有 ' + n + ' 册完成人工审核' : '';
+    }
   }
 
   /* ---------- 分类页 ---------- */
 
   function bookCard(b, j, accent) {
-    var cover = '<div class="book-cover"><span class="no">' + pad(j + 1) + '</span><span class="mark" aria-hidden="true"></span></div>';
+    var cover = '<div class="book-cover"><span class="no">' + pad(j + 1) + '</span>' +
+      (b.reviewed ? '<span class="ok">已人工审核</span>' : '') + '</div>';
     var meta = b.chapters ? '<span>' + b.chapters + ' 章</span>' : '';
     if (b.available) {
       return '<a class="book" data-j="' + j + '" href="' + esc(b.url) + '" target="_blank" rel="noopener" style="--accent:' + esc(accent) + '">' +
