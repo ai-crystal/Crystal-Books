@@ -121,12 +121,31 @@ CATEGORIES = [
 
 UNAVAILABLE = {"光的语言"}
 
+BG_DIR = os.path.join(OUT, "assets", "bg")
+
+
+def bg_lum(idx):
+    """背景图平均亮度（0~1），用于逐图决定遮罩强度。"""
+    try:
+        from PIL import Image, ImageStat
+        f = os.path.join(BG_DIR, "%02d.jpg" % idx)
+        im = Image.open(f).convert("L").resize((64, 40))
+        return ImageStat.Stat(im).mean[0] / 255.0
+    except Exception:
+        return 0.55
+
+
+def wash_for(lum, base=0.66, k=0.58, lo=0.18, hi=0.60):
+    v = base - k * lum
+    return round(max(lo, min(hi, v)), 2)
+
 
 def build_data():
     series = []
     total_books = 0
     by_name = {s["name"]: s for s in gen.SERIES}
     used = set()
+    gi = 0
 
     for cat in CATEGORIES:
         for name in cat["series"]:
@@ -157,7 +176,10 @@ def build_data():
                 intro=INTROS.get(s["name"], s["intro"]), theme=s["theme"], site=site, repo=s.get("repo") or "",
                 available=available, books=books,
                 cat=cat["id"], cat_name=cat["name"],
+                bg="assets/bg/%02d.jpg" % ((gi % 31) + 1),
+                wash=wash_for(bg_lum((gi % 31) + 1)),
             ))
+            gi += 1
 
     for name in by_name:
         if name not in used:
@@ -174,9 +196,12 @@ def main():
     data = data.replace("</", "<\\/")
 
     cats_payload = []
-    for c in CATEGORIES:
+    CAT_BG = [4, 27, 3, 18]
+    for i, c in enumerate(CATEGORIES):
         cats_payload.append({
             "id": c["id"], "name": c["name"], "desc": c["desc"], "color": c["color"],
+            "bg": "assets/bg/%02d.jpg" % CAT_BG[i],
+            "wash": wash_for(bg_lum(CAT_BG[i]), base=0.70, k=0.55, lo=0.22, hi=0.62),
         })
     cats = json.dumps(cats_payload, ensure_ascii=False, separators=(",", ":"))
     cats = cats.replace("</", "<\\/")
@@ -189,21 +214,18 @@ def main():
     home_main = '''  <section class="hero">
     <div class="hero-media"><img src="assets/hero.jpg" alt="" fetchpriority="high"></div>
     <div class="hero-veil"></div>
-    <div class="hero-aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="hero-aurora" aria-hidden="true"><i></i><i></i></div>
     <div class="hero-inner wrap">
-      <div class="hero-copy">
-        <p class="eyebrow"><span>CRYSTAL BOOKS</span><i></i><span>DR. DEZEMING</span></p>
-        <h1><span class="line">一座可以走进去的</span><span class="line big">技术<em>书库</em></span></h1>
-        <p class="hero-lead">本系列丛书分为基础入门篇和若干专业深入篇。入门篇力求广博全面，从最基本概念一直讲到最新研究，不涉及复杂的数学与编程；专业篇从技术进阶讲到子专题的深入细节。</p>
-        <div class="hero-actions">
-          <a class="cta" href="#collection">从目录开始
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
-          </a>
-          <a class="ghost" href="#all-series">全部系列一览</a>
-        </div>
-        <dl class="hero-stats" id="hero-stats"></dl>
+      <p class="eyebrow"><span>CRYSTAL BOOKS</span><i></i><span>DR. DEZEMING</span></p>
+      <h1><span class="line">一座可以走进去的</span><span class="line big">技术<em>书库</em></span></h1>
+      <p class="hero-lead">本系列丛书分为基础入门篇和若干专业深入篇。入门篇力求广博全面，从最基本概念一直讲到最新研究，不涉及复杂的数学与编程；专业篇从技术进阶讲到子专题的深入细节。</p>
+      <div class="hero-actions">
+        <a class="cta" href="#collection">从目录开始
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="ghost" href="#all-series">全部系列一览</a>
       </div>
-      <div class="starmap" id="starmap"></div>
+      <dl class="hero-stats" id="hero-stats"></dl>
     </div>
     <div class="scroll-cue"><i></i><span>SCROLL</span></div>
   </section>
@@ -218,28 +240,22 @@ def main():
 
   <section class="sec wrap" id="collection">
     <header class="sec-head">
-      <div class="sec-head-top">
-        <span class="seal" aria-hidden="true">目</span>
-        <div>
-          <p class="sec-kicker">目录 · INDEX</p>
-          <h2>四类书目</h2>
-        </div>
+      <p class="sec-kicker">目录 · INDEX</p>
+      <div class="sec-head-row">
+        <h2>四类书目</h2>
+        <p class="sec-note">每套书都从一个具体问题切入，沿着问题逐步展开。入门册讲清整体框架，专题册深入细节；既可按顺序读，也可以只挑关心的一册。</p>
       </div>
-      <p class="sec-note">每套书都从一个具体问题切入，沿着问题逐步展开。入门册讲清整体框架，专题册深入细节；既可按顺序读，也可以只挑关心的一册。</p>
     </header>
     <div class="cat-rows" id="cat-rows"></div>
   </section>
 
   <section class="sec wrap" id="all-series">
     <header class="sec-head">
-      <div class="sec-head-top">
-        <span class="seal" aria-hidden="true">索</span>
-        <div>
-          <p class="sec-kicker">索引 · ALL SERIES</p>
-          <h2>全部系列</h2>
-        </div>
+      <p class="sec-kicker">索引 · ALL SERIES</p>
+      <div class="sec-head-row">
+        <h2>全部系列</h2>
+        <p class="sec-note" id="all-note"></p>
       </div>
-      <p class="sec-note" id="all-note"></p>
     </header>
     <div class="all-list" id="all-series-list"></div>
   </section>'''

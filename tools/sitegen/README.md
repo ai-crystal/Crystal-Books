@@ -53,40 +53,7 @@ powershell -ExecutionPolicy Bypass -File tools\sitegen\install_task.ps1 -Time "2
 - `assets/site.js`：数据渲染、主题切换（`localStorage['cb-theme']`）、搜索与目录
 - `assets/pet.js`：小天使宠物；SVG 源文件是 `assets/pet/angel.svg`，改完素材后运行 `python tools/sitegen/sync_pet.py`
 - `assets/fx.js`：星点、视差、卡片光晕、回到顶部
-- 改了 `assets/site.js` / `assets/site.css` 记得同时改 `template_new.html` 里的 `?v=N`，避免浏览器用旧缓存
-- 改了宠物素材（`sync_pet.py` 之后）要把 `assets/pet.js?v=N` 一起加一，`pet.js` 不带版本号会被长期缓存
-
-## 设计语言 v5「典籍 × 星海」（2026-12-11 起）
-
-古朴大气为骨、科幻与梦幻为氛围，门户与 22 个书籍站点共用一套语汇：
-
-- 古朴：宣纸底、墨色字、朱砂印、宋体大标题、壹贰叁肆计数、竖排题签、文武线边框
-- 大气：超大字号、宽留白、每屏只讲一件事
-- 科幻：星图同心圆与星座连线、等宽字号的坐标与编号、细十字准星
-- 梦幻：极光色晕、星尘粒子、柔光
-
-门户实现要点：
-
-- 四套主题 ID 不变（`paper` / `night` / `sky` / `sun`），仍存 `localStorage['cb-theme']`；切换时派发 `cb:theme`，`fx.js` 靠它换星点颜色
-- 字体全部用系统栈（宋体/明体、无衬线、等宽），不依赖 Google Fonts 等可能被阻断的 CDN
-- 首页 Hero 左侧文案、右侧 560×560 SVG 星图；星图题签用短名（人工智能 / 算法软件 / 前沿科技 / 文娱），`title` 里保留完整分类名
-- 分类卡里的系列是平面 2D 竖排书脊（排版组件，不是 3D 书架）；全部系列是古典目录式索引，桌面两列、窄屏单列
-- 固定顶栏下 `.series`、`.sec` 等锚点带 `scroll-margin-top`；首页本来就没有搜索框（`__SEARCH__` 只注入分类页）
-- 门户验收脚本 `verify_v5.py`（56 项）在会话工作台里，改版后至少重跑一次
-
-## 书籍站点主题层
-
-书籍站点不改章节 Markdown，只叠一层共享样式：
-
-- canonical：`E:\Study\_bookkit\assets\bookkit-theme.css`（纸白阅读主题 + 星海封面）
-- 安装/更新：`python E:\Study\_bookkit\install_theme.py`（可跟站点名只处理部分站点），脚本幂等
-- 注入方式：各站 `index.html` 最后一个 `</style>` 之后加 `<link rel="stylesheet" href="assets/bookkit-theme.css?v=<canonical 的 SHA-256 前 8 位>">`，
-  版本号由安装脚本按 canonical 文件内容自动生成（样式一改 URL 就变，浏览器不会用旧缓存），
-  CSS 逐字节复制到各仓库 `assets/`，保留原文件 CRLF/LF
-- 保留各站身份：系列 `--theme-color` 继续用于封面极光、侧栏当前项、h2 竖线、引用线、搜索焦点和分页；不覆盖正文 `font-family`、不覆盖封面背景
-- docsify 与 `assets/bookkit.js` 会在运行时注入 CSS，主题层用 `html .markdown-section …` 提高特异性来覆盖，**不要改 `bookkit.js`**
-- 摄影站点的照片封面要在站点自己的规则里写 `url(...) !important`，否则 docsify 初始化的随机浅色渐变内联样式会盖住照片
-- 验收：`E:\Study\_bookkit\verify_books.py`（22 站点桌面 + 390px，约 500 项），会与“不加载主题层”的基线对比资源错误；`_sidebar.md` / `.pdf.md` 探测和 Google Fonts 失败是 docsify 既有行为
+- 改了 `assets/site.js` 记得同时改 `template_new.html` 里的 `?v=N`，避免浏览器用旧缓存
 
 ## 注意
 
