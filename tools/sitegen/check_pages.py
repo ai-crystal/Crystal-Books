@@ -7,7 +7,7 @@ sys.path.insert(0, HERE)
 import build_site as b
 import gen
 
-series, tb, tp = b.build_data()
+series, tb = b.build_data()
 inv = json.load(open(os.path.join(HERE, "inventory.json"), encoding="utf-8"))
 
 def inv_pages(path, d):
@@ -28,4 +28,4 @@ for s in gen.SERIES:
         tot += p or 0
         if p != i:
             print("%-20s %-28s build=%-5s inv=%-5s pdf=%s" % (s["name"][:18], d, p, i, bi["pdf"]))
-print("build total", tp, "sum", tot)
+print("build books", tb, "sum pages", tot)

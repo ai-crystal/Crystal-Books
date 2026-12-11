@@ -1,4 +1,4 @@
-/* Crystal Books — 渲染与交互 */
+/* Crystal Books — 渲染与交互（v5 · 典籍 × 星海） */
 (function () {
   'use strict';
 
@@ -19,10 +19,12 @@
   var empty = document.getElementById('empty');
   var input = document.getElementById('q');
   var toTop = document.getElementById('to-top');
-  var catMain = document.querySelector('.cat-main');
 
   var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
   var ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+  var CN_FORMAL = ['零', '壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾'];
+  var CN_PLAIN = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -31,10 +33,23 @@
   }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function num(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
-  function bgUrl(p) {
-    if (!p) return 'none';
-    try { return "url('" + new URL(p, window.location.href).href + "')"; }
-    catch (e) { return "url('" + p + "')"; }
+  function round1(n) { return String(Math.round(n * 10) / 10); }
+
+  /* 印章用的大写数字：1 → 壹，13 → 拾叁 */
+  function cn(n) {
+    if (n <= 10) return CN_FORMAL[n];
+    if (n < 20) return '拾' + CN_FORMAL[n - 10];
+    var t = Math.floor(n / 10);
+    var o = n % 10;
+    return CN_FORMAL[t] + '拾' + (o ? CN_FORMAL[o] : '');
+  }
+  /* 书脊用的序数：1 → 一 */
+  function ordinal(n) {
+    if (n <= 10) return CN_PLAIN[n];
+    if (n < 20) return '十' + CN_PLAIN[n - 10];
+    var t = Math.floor(n / 10);
+    var o = n % 10;
+    return CN_PLAIN[t] + '十' + (o ? CN_PLAIN[o] : '');
   }
 
   var catById = {};
@@ -43,13 +58,13 @@
   /* ---------- 主题切换 ---------- */
 
   var THEMES = [
-    { id: 'paper', name: '纸白', sw: 'linear-gradient(135deg,#f7f4ee 0%,#f7f4ee 48%,#a4742a 52%,#d9a441 100%)' },
-    { id: 'night', name: '夜幕', sw: 'linear-gradient(135deg,#0e1219 0%,#0e1219 48%,#e0b056 52%,#f6d58a 100%)' },
-    { id: 'sky', name: '晴空', sw: 'linear-gradient(135deg,#eaf2fb 0%,#eaf2fb 48%,#2b6cb0 52%,#63a4e0 100%)' },
-    { id: 'sun', name: '暖阳', sw: 'linear-gradient(135deg,#fdf6e3 0%,#fdf6e3 48%,#c2761a 52%,#f0a83c 100%)' }
+    { id: 'paper', name: '纸白', sw: 'linear-gradient(135deg,#f2ead9 0%,#f2ead9 48%,#b23a2e 52%,#d6b46c 100%)' },
+    { id: 'night', name: '夜幕', sw: 'linear-gradient(135deg,#090d18 0%,#090d18 48%,#7fdcff 52%,#e2b866 100%)' },
+    { id: 'sky', name: '晴空', sw: 'linear-gradient(135deg,#edf1fb 0%,#edf1fb 48%,#8a6bd1 52%,#ff9fd2 100%)' },
+    { id: 'sun', name: '暖阳', sw: 'linear-gradient(135deg,#fbf2de 0%,#fbf2de 48%,#c0761a 52%,#f0a83c 100%)' }
   ];
   var THEME_KEY = 'cb-theme';
-  var THEME_META = { paper: '#f7f4ee', night: '#0e1219', sky: '#eaf2fb', sun: '#fdf6e3' };
+  var THEME_META = { paper: '#f2ead9', night: '#090d18', sky: '#edf1fb', sun: '#fbf2de' };
 
   function currentTheme() {
     var t = document.documentElement.getAttribute('data-theme');
@@ -62,10 +77,12 @@
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', THEME_META[id] || THEME_META.paper);
     var box = document.getElementById('themes');
-    if (!box) return;
-    box.querySelectorAll('.theme-btn').forEach(function (b) {
-      b.setAttribute('aria-checked', b.getAttribute('data-theme') === id ? 'true' : 'false');
-    });
+    if (box) {
+      box.querySelectorAll('.theme-btn').forEach(function (b) {
+        b.setAttribute('aria-checked', b.getAttribute('data-theme') === id ? 'true' : 'false');
+      });
+    }
+    try { window.dispatchEvent(new CustomEvent('cb:theme', { detail: id })); } catch (e) {}
   }
 
   function renderThemes() {
@@ -116,35 +133,42 @@
         var items = DATA.filter(function (s) { return s.cat === c.id; });
         var count = 0;
         items.forEach(function (s) { count += s.books.length; });
-        var seriesLine = items.map(function (s, k) {
-          return '<span class="sx">' + esc(s.name) + '</span>' + (k === 5 && items.length > 6 ? '<span class="more">+' + (items.length - 6) + '</span>' : '');
+        var spines = items.map(function (s) {
+          return '<span class="spine" style="--c:' + esc(s.theme) + '"><i>' + esc(s.name) + '</i></span>';
         }).join('');
         return '<a class="cat-row reveal" href="' + esc(c.id) + '.html" style="--c:' + esc(c.color) + '">' +
-          '<span class="cat-num">' + pad(i + 1) + '</span>' +
-          '<div class="cat-body-inner">' +
-            '<h3 class="cat-name">' + esc(c.name) + '</h3>' +
+          '<span class="cat-num" aria-hidden="true">' + cn(i + 1) + '</span>' +
+          '<div class="cat-main">' +
+            '<div class="cat-top">' +
+              '<h3 class="cat-name">' + esc(c.name) + '</h3>' +
+              '<p class="cat-count"><b>' + items.length + '</b> 系列 · <b>' + count + '</b> 册</p>' +
+              '<span class="cat-go">进入' + ICON_ARROW + '</span>' +
+            '</div>' +
             '<p class="cat-desc">' + esc(c.desc) + '</p>' +
-            '<p class="cat-series-line">' + seriesLine + '</p>' +
+            '<div class="shelf">' + spines + '</div>' +
           '</div>' +
-          '<div class="cat-thumb"><img src="' + esc(c.bg) + '" alt="" loading="lazy">' +
-            '<span class="cat-go" aria-hidden="true">' + ICON_ARROW + '</span></div>' +
           '<span class="sr-only">' + esc(c.name) + '，' + items.length + ' 个系列 ' + count + ' 册</span>' +
           '</a>';
       }).join('');
     }
 
     if (allList) {
-      allList.innerHTML = CATS.map(function (c) {
+      allList.innerHTML = CATS.map(function (c, i) {
         var items = DATA.filter(function (s) { return s.cat === c.id; });
-        var lis = items.map(function (s, i) {
-          return '<li class="all-item"><a href="' + esc(c.id) + '.html#s' + pad(i + 1) + '" style="--c:' + esc(c.color) + '">' +
-            '<span class="n">' + pad(i + 1) + '</span>' +
+        var count = 0;
+        items.forEach(function (s) { count += s.books.length; });
+        var lis = items.map(function (s, k) {
+          return '<li class="all-item"><a href="' + esc(c.id) + '.html#s' + pad(k + 1) + '" style="--c:' + esc(c.color) + '">' +
+            '<span class="n">' + pad(k + 1) + '</span>' +
             '<span class="t">' + esc(s.name) + '</span>' +
+            (s.subtitle ? '<span class="d">' + esc(s.subtitle) + '</span>' : '') +
+            '<span class="dots" aria-hidden="true"></span>' +
             '<span class="c">' + s.books.length + ' 册</span></a></li>';
         }).join('');
         return '<div class="all-group" style="--c:' + esc(c.color) + '">' +
-          '<h3><i></i>' + esc(c.name) + '<em>' + pad(items.length) + ' SERIES</em></h3>' +
-          '<ul>' + lis + '</ul></div>';
+          '<h3><span class="seal seal-sm" aria-hidden="true">' + cn(i + 1) + '</span>' + esc(c.name) +
+          '<em>' + pad(items.length) + ' SERIES · ' + count + ' 册</em></h3>' +
+          '<ol>' + lis + '</ol></div>';
       }).join('');
     }
 
@@ -161,19 +185,101 @@
     }
   }
 
+  /* ---------- 首页星图：四类书目各占一象 ---------- */
+
+  /* 星图题签用的简称（四类书目各占一象） */
+  var SHORT = { ai: '人工智能', software: '算法软件', frontier: '前沿科技', culture: '文娱' };
+
+  function star4(x, y, R, r) {
+    return 'M' + round1(x) + ' ' + round1(y - R) +
+      'L' + round1(x + r) + ' ' + round1(y - r) + 'L' + round1(x + R) + ' ' + round1(y) +
+      'L' + round1(x + r) + ' ' + round1(y + r) + 'L' + round1(x) + ' ' + round1(y + R) +
+      'L' + round1(x - r) + ' ' + round1(y + r) + 'L' + round1(x - R) + ' ' + round1(y) +
+      'L' + round1(x - r) + ' ' + round1(y - r) + 'Z';
+  }
+
+  function renderStarmap() {
+    var host = document.getElementById('starmap');
+    if (!host) return;
+    var C = 280;
+    var hours = '子丑寅卯辰巳午未申酉戌亥';
+    function ring(r, cls) {
+      return '<circle class="sm-ring ' + (cls || '') + '" cx="' + C + '" cy="' + C + '" r="' + r + '"/>';
+    }
+    var s = '<svg viewBox="0 0 560 560" aria-hidden="true" focusable="false">';
+    s += ring(200) + ring(194, 'sm-ring-2') + ring(150) + ring(104, 'sm-dash') + ring(60);
+
+    s += '<g class="sm-ticks sm-spin">';
+    for (var i = 0; i < 72; i++) {
+      var a = i * 5 * Math.PI / 180;
+      var r1 = 194;
+      var r2 = i % 6 === 0 ? 178 : (i % 3 === 0 ? 184 : 188);
+      s += '<line x1="' + round1(C + r1 * Math.cos(a)) + '" y1="' + round1(C + r1 * Math.sin(a)) +
+        '" x2="' + round1(C + r2 * Math.cos(a)) + '" y2="' + round1(C + r2 * Math.sin(a)) + '"/>';
+    }
+    s += '</g>';
+
+    s += '<g class="sm-hours">';
+    for (var h = 0; h < 12; h++) {
+      var ah = (h * 30 - 90) * Math.PI / 180;
+      s += '<text x="' + round1(C + 164 * Math.cos(ah)) + '" y="' + round1(C + 164 * Math.sin(ah)) + '">' +
+        hours.charAt(h) + '</text>';
+    }
+    s += '</g>';
+
+    /* 左上象的星座，旋转三次得到另外三象 */
+    var pts = [[173.9, 173.9], [167.0, 219.9], [217.5, 179.9], [247.1, 148.0], [204.9, 217.0], [240.6, 205.8]];
+    var lines = [[0, 1], [0, 2], [2, 3], [2, 4], [4, 5]];
+    var labels = '';
+    CATS.forEach(function (c, k) {
+      var rot = k * 90;
+      s += '<g transform="rotate(' + rot + ' ' + C + ' ' + C + ')">';
+      lines.forEach(function (ln) {
+        var p = pts[ln[0]], q = pts[ln[1]];
+        s += '<line class="sm-const" x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '"/>';
+      });
+      for (var n = 1; n < pts.length; n++) {
+        s += '<circle class="sm-star sm-tw" style="--i:' + (n + k) + '" cx="' + pts[n][0] + '" cy="' + pts[n][1] + '" r="2.4"/>';
+      }
+      s += '<a class="sm-node" href="' + esc(c.id) + '.html">' +
+        '<circle class="sm-halo" cx="' + pts[0][0] + '" cy="' + pts[0][1] + '" r="20"/>' +
+        '<path class="sm-star sm-big" d="' + star4(pts[0][0], pts[0][1], 11, 3.4) + '"/></a>';
+      s += '</g>';
+
+      var items = DATA.filter(function (x) { return x.cat === c.id; });
+      var count = 0;
+      items.forEach(function (x) { count += x.books.length; });
+      var th = (-135 + 90 * k) * Math.PI / 180;
+      var short = SHORT[c.id] || c.name;
+      var lr = (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) ? 288 : 268;
+      labels += '<a class="sm-label" href="' + esc(c.id) + '.html" title="' + esc(c.name) + '：' +
+        items.length + ' 个系列 ' + count + ' 册" style="left:' +
+        round1((C + lr * Math.cos(th)) / 560 * 100) + '%;top:' +
+        round1((C + lr * Math.sin(th)) / 560 * 100) + '%"><span>' + esc(short) +
+        '</span><small>' + items.length + ' 系</small></a>';
+    });
+
+    s += '<g class="sm-core"><rect x="253" y="253" width="54" height="54" rx="4"/>' +
+      '<text x="280" y="280" font-size="25">典</text></g>';
+    s += '</svg>';
+    host.innerHTML = s + labels;
+  }
+
   /* ---------- 分类页 ---------- */
 
   function bookCard(b, j, accent) {
-    var cover = '<div class="book-cover"><span class="no">' + pad(j + 1) + '</span>' +
-      (b.reviewed ? '<span class="ok">已人工审核</span>' : '') + '</div>';
+    var cover = '<div class="book-cover">' +
+      (b.reviewed ? '<span class="ok" title="已人工审核">审</span>' : '') +
+      '<span class="no">第' + ordinal(j + 1) + '册</span></div>';
     var meta = b.chapters ? '<span>' + b.chapters + ' 章</span>' : '';
+    var okText = b.reviewed ? '<span class="ok-text">已人工审核</span>' : '';
     if (b.available) {
       return '<a class="book" data-j="' + j + '" href="' + esc(b.url) + '" target="_blank" rel="noopener" style="--accent:' + esc(accent) + '">' +
         cover +
         '<div class="book-body">' +
           '<h3 class="book-title">' + esc(b.title) + '</h3>' +
           (b.one ? '<p class="book-one">' + esc(b.one) + '</p>' : '') +
-          '<div class="book-foot">' + meta +
+          '<div class="book-foot">' + meta + okText +
             '<span class="go">阅读 ' + ICON_EXT + '</span>' +
           '</div>' +
         '</div>' +
@@ -184,7 +290,7 @@
       '<div class="book-body">' +
         '<h3 class="book-title">' + esc(b.title) + '</h3>' +
         (b.one ? '<p class="book-one">' + esc(b.one) + '</p>' : '') +
-        '<div class="book-foot"><span>待发布</span></div>' +
+        '<div class="book-foot">' + meta + '<span>待发布</span></div>' +
       '</div>' +
       '</div>';
   }
@@ -197,12 +303,13 @@
       ? '<a class="enter" href="' + esc(s.site + '#/README') + '" target="_blank" rel="noopener">进入系列 ' + ICON_EXT + '</a>'
       : '<span class="enter is-soon">整理中</span>';
     var paras = s.intro.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    var sealCls = i + 1 >= 11 ? ' is-2' : '';
     return '' +
       '<section class="series reveal" id="s' + n + '" data-name="' + esc(s.name) + '" style="--accent:' + esc(accent) + '">' +
         '<header class="series-head">' +
-          '<div>' +
-            '<p class="series-kicker"><span class="dot"></span>SERIES ' + n +
-              '<span class="sep"></span>' + s.books.length + ' 册' +
+          '<span class="seal' + sealCls + '" aria-hidden="true">' + cn(i + 1) + '</span>' +
+          '<div class="series-title">' +
+            '<p class="series-kicker">SERIES ' + n + ' · ' + s.books.length + ' 册' +
               (s.available ? '' : '<span class="soon">· 整理中</span>') +
             '</p>' +
             '<h2>' + esc(s.name) + '</h2>' +
@@ -219,19 +326,20 @@
     var cat = catById[PAGE.cat];
     if (!cat) return;
     var items = DATA.filter(function (s) { return s.cat === cat.id; });
+    var catIndex = CATS.indexOf(cat);
 
     if (catHero) {
-      catHero.style.setProperty('--catbg', bgUrl(cat.bg));
       catHero.style.setProperty('--c', cat.color);
       var books = 0;
       items.forEach(function (s) { books += s.books.length; });
-      catHero.innerHTML = '<div class="wrap">' +
-        '<p class="cat-kicker">CATEGORY ' + pad(CATS.indexOf(cat) + 1) + ' · 目录</p>' +
+      catHero.innerHTML = '<span class="cat-hero-mark" aria-hidden="true">' + cn(catIndex + 1) + '</span>' +
+        '<div class="wrap">' +
+        '<p class="cat-kicker">CATEGORY ' + pad(catIndex + 1) + ' · 目录</p>' +
         '<h1>' + esc(cat.name) + '</h1>' +
         '<p class="cat-desc">' + esc(cat.desc) + '</p>' +
         '<p class="cat-meta">' +
-          '<span><b>' + items.length + '</b> 个系列</span>' +
-          '<span><b>' + books + '</b> 册书</span>' +
+          '<span><b>' + items.length + '</b>个系列</span>' +
+          '<span><b>' + books + '</b>册书</span>' +
         '</p>' +
         '</div>';
     }
@@ -279,10 +387,12 @@
 
   /* ---------- 启动 ---------- */
 
+  var sections = [];
+
   renderThemes();
   renderChips();
   renderFooter();
-  if (PAGE.mode === 'home') renderHome(); else renderCategory();
+  if (PAGE.mode === 'home') { renderHome(); renderStarmap(); } else renderCategory();
   renderStats();
 
   /* ---------- 入场动画 ---------- */
@@ -302,7 +412,7 @@
   }
   observeReveal();
 
-  /* ---------- 顶栏 / 进度 / 视差 ---------- */
+  /* ---------- 顶栏 / 视差 ---------- */
 
   var heroMedia = document.querySelector('.hero-media');
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -332,7 +442,6 @@
   /* ---------- 目录 scrollspy ---------- */
 
   var railItems = rail ? Array.prototype.slice.call(rail.querySelectorAll('.rail-item')) : [];
-  var sections = root ? Array.prototype.slice.call(root.querySelectorAll('.series')) : [];
   var activeId = '';
   if (sections.length) setActive(sections[0].id);
 

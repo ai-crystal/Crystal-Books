@@ -41,6 +41,24 @@
     return c;
   }
 
+  /* 星点颜色跟随主题：--fx-line / --fx-star-a / --fx-star-b / --fx-gain */
+  var colors = { line: 'rgba(120,118,110,.13)', a: [126, 128, 138], b: [170, 132, 62], gain: 1 };
+
+  function rgb(s) {
+    var p = String(s || '').split(',').map(function (v) { return parseInt(v, 10) || 0; });
+    return [p[0] || 0, p[1] || 0, p[2] || 0];
+  }
+
+  function readTheme() {
+    var cs = getComputedStyle(document.documentElement);
+    colors.line = (cs.getPropertyValue('--fx-line') || colors.line).trim() || colors.line;
+    colors.a = rgb(cs.getPropertyValue('--fx-star-a'));
+    colors.b = rgb(cs.getPropertyValue('--fx-star-b'));
+    var g = parseFloat(cs.getPropertyValue('--fx-gain'));
+    colors.gain = isNaN(g) ? 1 : g;
+    sprites = [sprite(colors.a[0], colors.a[1], colors.a[2]), sprite(colors.b[0], colors.b[1], colors.b[2])];
+  }
+
   function seed() {
     var rect = host.getBoundingClientRect();
     W = Math.max(320, Math.round(rect.width));
@@ -93,7 +111,7 @@
         }
       }
     }
-    ctx.strokeStyle = 'rgba(120,118,110,.13)';
+    ctx.strokeStyle = colors.line;
     ctx.lineWidth = .6;
     ctx.stroke();
 
@@ -116,7 +134,7 @@
       if (d.x < -14) d.x = W + 10;
       else if (d.x > W + 14) d.x = -10;
 
-      ctx.globalAlpha = d.a * (.6 + .4 * Math.sin(d.ph));
+      ctx.globalAlpha = Math.min(1, d.a * colors.gain * (.6 + .4 * Math.sin(d.ph)));
       ctx.drawImage(sprites[d.c], d.x - d.s / 2, d.y - d.s / 2, d.s, d.s);
     }
     ctx.globalAlpha = 1;
@@ -143,8 +161,9 @@
     ctx = canvas.getContext('2d', { alpha: true });
     if (ctx) {
       host.appendChild(canvas);
-      sprites = [sprite(126, 128, 138), sprite(170, 132, 62)];
+      readTheme();
       seed();
+      window.addEventListener('cb:theme', readTheme);
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (entries) {
           if (entries[0].isIntersecting) start(); else stop();
