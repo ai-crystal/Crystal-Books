@@ -63,6 +63,11 @@ CHIPS = {
     "物理模拟技术": "物理模拟",
     "量子技术": "量子",
     "黑客技术与安全原理": "黑客",
+    "计算机基础": "计算机基础",
+    "FPGA 与芯片设计": "FPGA",
+    "编译原理": "编译",
+    "脑机接口技术": "脑机接口",
+    "新旧金融与价值博弈": "金融博弈",
     "人体参数化技术": "人体参数化",
     "光的语言": "摄影",
 }
@@ -104,11 +109,18 @@ CATEGORIES = [
         ],
     },
     {
+        "id": "hardware",
+        "name": "硬件与计算机系列",
+        "desc": "从芯片、编译器到整台计算机，底层是怎么搭起来的。",
+        "color": "#4f5a8c",
+        "series": ["计算机基础", "FPGA 与芯片设计", "编译原理"],
+    },
+    {
         "id": "frontier",
         "name": "前沿科技系列",
-        "desc": "量子计算、全脑仿真，以及还在成形的研究方向。",
+        "desc": "量子计算、全脑仿真与脑机接口，以及还在成形的研究方向。",
         "color": "#1f6b63",
-        "series": ["量子技术", "全脑仿真"],
+        "series": ["量子技术", "全脑仿真", "脑机接口技术", "新旧金融与价值博弈"],
     },
     {
         "id": "culture",
@@ -119,7 +131,7 @@ CATEGORIES = [
     },
 ]
 
-UNAVAILABLE = {"光的语言"}
+UNAVAILABLE = {"光的语言", "新旧金融与价值博弈"}
 
 BG_DIR = os.path.join(OUT, "assets", "bg")
 
@@ -196,7 +208,7 @@ def main():
     data = data.replace("</", "<\\/")
 
     cats_payload = []
-    CAT_BG = [4, 27, 3, 18]
+    CAT_BG = [4, 27, 22, 3, 18]
     for i, c in enumerate(CATEGORIES):
         cats_payload.append({
             "id": c["id"], "name": c["name"], "desc": c["desc"], "color": c["color"],
@@ -250,7 +262,7 @@ def main():
           </button>
         </header>
         <ol class="guide-steps">
-          <li><span class="gs-n">01</span><div><h3>选类目</h3><p>顶部导航或首页“四类书目”，进入人工智能、算法软件、前沿科技、文娱。</p></div></li>
+          <li><span class="gs-n">01</span><div><h3>选类目</h3><p>顶部导航或首页“五类书目”，进入人工智能、算法软件、硬件与计算机、前沿科技、文娱。</p></div></li>
           <li><span class="gs-n">02</span><div><h3>挑系列</h3><p>每个类目按系列列出，目录里点一下就跳到想看的系列。</p></div></li>
           <li><span class="gs-n">03</span><div><h3>选册</h3><p>书卡上能看到册序和章数；带“已人工审核”的是人工校准过的。</p></div></li>
           <li><span class="gs-n">04</span><div><h3>开读</h3><p>点“阅读”在新标签打开在线版；想离线读，就到 GitHub 仓库下载 PDF。</p></div></li>
@@ -263,7 +275,7 @@ def main():
     <header class="sec-head">
       <p class="sec-kicker">目录 · INDEX</p>
       <div class="sec-head-row">
-        <h2>四类书目</h2>
+        <h2>五类书目</h2>
         <p class="sec-note">每套书都从一个具体问题切入，沿着问题逐步展开。入门册讲清整体框架，专题册深入细节；既可按顺序读，也可以只挑关心的一册。</p>
       </div>
     </header>
@@ -304,7 +316,7 @@ def main():
 
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(page("home", "", "Crystal Books · Dr. Dezeming",
-                     "Dr. Dezeming 的技术书库，分为人工智能、算法软件技术、前沿科技与文娱四类。",
+                     "Dr. Dezeming 的技术书库，分为人工智能、算法软件技术、硬件与计算机、前沿科技与文娱五类。",
                      home_main, ""))
 
     for c in CATEGORIES:
@@ -314,7 +326,7 @@ def main():
 
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("# Crystal Books\n\n"
-                "Dr. Dezeming 的技术书稿合集，分为人工智能、算法软件技术、前沿科技与文娱四类。\n\n"
+                "Dr. Dezeming 的技术书稿合集，分为人工智能、算法软件技术、硬件与计算机、前沿科技与文娱五类。\n\n"
                 "在线访问：<https://ai-crystal.github.io/Crystal-Books/>\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     print("series", len(series), "books", total_books, "reviewed", len(REVIEWED))

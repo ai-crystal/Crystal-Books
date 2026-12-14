@@ -23,9 +23,9 @@
 
   var HOME = [
     COMMON_THEME,
-    { sel: '#chips', pad: 6, title: '分类导航', text: '顶部可以直接跳到四个类目；往下滚也能看到同样的入口。' },
+    { sel: '#chips', pad: 6, title: '分类导航', text: '顶部可以直接跳到五个类目；往下滚也能看到同样的入口。' },
     {
-      pad: 10, title: '四类书目', text: '点任意一行进入该类目，里面按系列列出每一册。',
+      pad: 10, title: '五类书目', text: '点任意一行进入该类目，里面按系列列出每一册。',
       el: function () { return document.querySelector(narrow() ? '.cat-row .cat-name' : '.cat-row'); }
     },
     { sel: '.notice-inner', pad: 6, title: '撰写方式', text: '所有书由 AI 与人工共同撰写；书脊上带“已人工审核”的册子已经人工校准。' },

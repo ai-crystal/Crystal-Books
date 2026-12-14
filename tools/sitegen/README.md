@@ -10,7 +10,7 @@
 - 双击仓库根目录的 **`更新站点.bat`**；
 - 或命令行：`python tools/sitegen/update_site.py`。
 
-脚本依次做三件事：重建内部快照 → 生成 5 个页面 → 有变化就 `git commit` 并推送。
+脚本依次做三件事：重建内部快照 → 生成 6 个页面（首页 + 五个分类页）→ 有变化就 `git commit` 并推送。
 快照里的页数只供 `check_pages.py` / `scan_pages.py` 诊断使用，**页面不展示页数**；
 没变化时不会产生空提交。
 
@@ -41,7 +41,7 @@ powershell -ExecutionPolicy Bypass -File tools\sitegen\install_task.ps1 -Time "2
 - `gen.py`：读取 spec / book.json / PDF，算出每册标题、页数、章数
 - `site_copy.py`：站点文案（系列介绍、副标题、单册一句话）
 - `template_new.html`：页面骨架（顶栏、导览按钮、主题切换、宠物挂载点、脚本顺序）
-- `build_site.py`：数据组装 + 输出 `index.html`（含首页「怎么用这座书库」说明卡片）与四个分类页
+- `build_site.py`：数据组装 + 输出 `index.html`（含首页「怎么用这座书库」说明卡片）与五个分类页
 - `sync_pet.py`：把 `assets/pet/angel.svg` 同步进 `assets/pet.js` 的 `PET_SVG`
 - `check_new.py`：报告磁盘上有、spec 里没有的系列/分册
 - `check_copy.py` / `check_pages.py` / `scan_pages.py` / `diff_books.py`：核对用的辅助脚本
@@ -64,5 +64,7 @@ powershell -ExecutionPolicy Bypass -File tools\sitegen\install_task.ps1 -Time "2
   依赖 `pymupdf`（读 PDF 页数）。
 - 新增系列要人工确定分类（`build_site.py` 的 `CATEGORIES`）、主题色与站点地址；
   `check_new.py` 只会提示，不会自动收录。
+- 系列仓库按分类目录存放（`E:\Study\<分类目录>\<系列>`，个别系列外面还有一层 wrapper 目录）；
+  `spec.py` 的 `path` 写完整路径，`check_new.py` 会扫描分类目录下的系列。
 - 输出目录可用环境变量覆盖：`CB_OUT=... python build_site.py`。
 - 提交前会自动忽略 `__pycache__` 与 `update.log`。

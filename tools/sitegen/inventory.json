@@ -1,6 +1,6 @@
 {
- "AIAgent技术": {
-  "path": "E:\\Study\\AIAgent技术",
+ "人工智能系列\\AIAgent技术": {
+  "path": "E:\\Study\\人工智能系列\\AIAgent技术",
   "books": [
    {
     "dir": "ai-agent-foundations",
@@ -80,8 +80,8 @@
    }
   ]
  },
- "AI量化与部署技术": {
-  "path": "E:\\Study\\AI量化与部署技术",
+ "人工智能系列\\AI量化与部署技术": {
+  "path": "E:\\Study\\人工智能系列\\AI量化与部署技术",
   "books": [
    {
     "dir": "intro",
@@ -153,8 +153,8 @@
    }
   ]
  },
- "HDR技术": {
-  "path": "E:\\Study\\HDR技术",
+ "算法软件技术系列\\HDR技术": {
+  "path": "E:\\Study\\算法软件技术系列\\HDR技术",
   "books": [
    {
     "dir": "beginner",
@@ -212,8 +212,8 @@
    }
   ]
  },
- "Mamba技术": {
-  "path": "E:\\Study\\Mamba技术",
+ "人工智能系列\\Mamba技术": {
+  "path": "E:\\Study\\人工智能系列\\Mamba技术",
   "books": [
    {
     "dir": "intro",
@@ -236,7 +236,7 @@
      ]
     },
     "pdf": "v1-intro.pdf",
-    "pages": 111,
+    "pages": 131,
     "chapters": 16,
     "has_readme": true
    },
@@ -267,8 +267,8 @@
    }
   ]
  },
- "专业级渲染技术": {
-  "path": "E:\\Study\\专业级渲染技术",
+ "算法软件技术系列\\专业级渲染技术": {
+  "path": "E:\\Study\\算法软件技术系列\\专业级渲染技术",
   "books": [
    {
     "dir": "beginner",
@@ -679,8 +679,8 @@
    }
   ]
  },
- "世界模型技术\\world-models": {
-  "path": "E:\\Study\\世界模型技术\\world-models",
+ "人工智能系列\\世界模型技术\\world-models": {
+  "path": "E:\\Study\\人工智能系列\\世界模型技术\\world-models",
   "books": [
    {
     "dir": "intro",
@@ -996,8 +996,8 @@
    }
   ]
  },
- "世界知识模型JEPA": {
-  "path": "E:\\Study\\世界知识模型JEPA",
+ "人工智能系列\\世界知识模型JEPA": {
+  "path": "E:\\Study\\人工智能系列\\世界知识模型JEPA",
   "books": [
    {
     "dir": "basics",
@@ -1184,8 +1184,8 @@
    }
   ]
  },
- "具身智能技术\\Embodied-AI": {
-  "path": "E:\\Study\\具身智能技术\\Embodied-AI",
+ "人工智能系列\\具身智能技术\\Embodied-AI": {
+  "path": "E:\\Study\\人工智能系列\\具身智能技术\\Embodied-AI",
   "books": [
    {
     "dir": "intro",
@@ -1331,8 +1331,8 @@
    }
   ]
  },
- "后端服务器技术": {
-  "path": "E:\\Study\\后端服务器技术",
+ "算法软件技术系列\\后端服务器技术": {
+  "path": "E:\\Study\\算法软件技术系列\\后端服务器技术",
   "books": [
    {
     "dir": "beginner",
@@ -1379,8 +1379,8 @@
    }
   ]
  },
- "图像生成与编辑技术": {
-  "path": "E:\\Study\\图像生成与编辑技术",
+ "人工智能系列\\图像生成与编辑技术": {
+  "path": "E:\\Study\\人工智能系列\\图像生成与编辑技术",
   "books": [
    {
     "dir": "beginner",
@@ -1444,8 +1444,8 @@
    }
   ]
  },
- "大型软件开发技术": {
-  "path": "E:\\Study\\大型软件开发技术",
+ "算法软件技术系列\\大型软件开发技术": {
+  "path": "E:\\Study\\算法软件技术系列\\大型软件开发技术",
   "books": [
    {
     "dir": "vol1-basics",
@@ -1565,8 +1565,8 @@
    }
   ]
  },
- "大规模GPU集群训练技术": {
-  "path": "E:\\Study\\大规模GPU集群训练技术",
+ "人工智能系列\\大规模GPU集群训练技术": {
+  "path": "E:\\Study\\人工智能系列\\大规模GPU集群训练技术",
   "books": [
    {
     "dir": "intro",
@@ -1618,8 +1618,8 @@
    }
   ]
  },
- "大语言模型技术\\llm-book": {
-  "path": "E:\\Study\\大语言模型技术\\llm-book",
+ "人工智能系列\\大语言模型技术\\llm-book": {
+  "path": "E:\\Study\\人工智能系列\\大语言模型技术\\llm-book",
   "books": [
    {
     "dir": "v1-intro",
@@ -1810,8 +1810,8 @@
    }
   ]
  },
- "强化学习技术": {
-  "path": "E:\\Study\\强化学习技术",
+ "人工智能系列\\强化学习技术": {
+  "path": "E:\\Study\\人工智能系列\\强化学习技术",
   "books": [
    {
     "dir": "concepts",
@@ -1911,8 +1911,8 @@
    }
   ]
  },
- "计算机物理模拟技术\\physics-sim": {
-  "path": "E:\\Study\\计算机物理模拟技术\\physics-sim",
+ "算法软件技术系列\\计算机物理模拟技术\\physics-sim": {
+  "path": "E:\\Study\\算法软件技术系列\\计算机物理模拟技术\\physics-sim",
   "books": [
    {
     "dir": "intro",
@@ -2412,8 +2412,8 @@
    }
   ]
  },
- "量子学技术": {
-  "path": "E:\\Study\\量子学技术",
+ "前沿科技系列\\量子学技术": {
+  "path": "E:\\Study\\前沿科技系列\\量子学技术",
   "books": [
    {
     "dir": "intro",
@@ -2555,8 +2555,8 @@
    }
   ]
  },
- "黑客技术": {
-  "path": "E:\\Study\\黑客技术",
+ "算法软件技术系列\\黑客技术": {
+  "path": "E:\\Study\\算法软件技术系列\\黑客技术",
   "books": [
    {
     "dir": "beginner",
@@ -2653,8 +2653,8 @@
    }
   ]
  },
- "人体参数化技术\\人体参数化技术学习": {
-  "path": "E:\\Study\\人体参数化技术\\人体参数化技术学习",
+ "人工智能系列\\人体参数化技术\\人体参数化技术学习": {
+  "path": "E:\\Study\\人工智能系列\\人体参数化技术\\人体参数化技术学习",
   "books": [
    {
     "dir": "intro",
@@ -2760,8 +2760,8 @@
    }
   ]
  },
- "摄影学技术": {
-  "path": "E:\\Study\\摄影学技术",
+ "文娱系列\\摄影学技术": {
+  "path": "E:\\Study\\文娱系列\\摄影学技术",
   "books": [
    {
     "dir": "book",
@@ -2773,8 +2773,8 @@
    }
   ]
  },
- "深度学习的可解释性研究": {
-  "path": "E:\\Study\\深度学习的可解释性研究",
+ "人工智能系列\\深度学习的可解释性研究": {
+  "path": "E:\\Study\\人工智能系列\\深度学习的可解释性研究",
   "books": [
    {
     "dir": "v1-seeing-the-black-box",
@@ -2858,8 +2858,8 @@
    }
   ]
  },
- "深度学习的测试时训练技术": {
-  "path": "E:\\Study\\深度学习的测试时训练技术",
+ "人工智能系列\\深度学习的测试时训练技术": {
+  "path": "E:\\Study\\人工智能系列\\深度学习的测试时训练技术",
   "books": [
    {
     "dir": "beginner",
@@ -2915,8 +2915,8 @@
    }
   ]
  },
- "全脑连接模拟技术": {
-  "path": "E:\\Study\\全脑连接模拟技术",
+ "前沿科技系列\\全脑连接模拟技术": {
+  "path": "E:\\Study\\前沿科技系列\\全脑连接模拟技术",
   "books": [
    {
     "dir": "intro",
@@ -2970,6 +2970,724 @@
     "pdf": "v2-theory.pdf",
     "pages": 103,
     "chapters": 12,
+    "has_readme": true
+   }
+  ]
+ },
+ "硬件与计算机系列\\计算机基础": {
+  "path": "E:\\Study\\硬件与计算机系列\\计算机基础",
+  "books": [
+   {
+    "dir": "intro",
+    "bookjson": {
+     "title": "计算机基础入门",
+     "subtitle": "从算盘到人工智能",
+     "series": "计算机基础",
+     "volume": "第一册　计算机基础入门",
+     "volume_no": 1,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v1-intro.pdf",
+     "accent": "#1b4f72",
+     "tagline": "一台机器如何把想法变成结果",
+     "keywords": "计算机基础, 计算机原理, 入门, 科普",
+     "blurb": [
+      "你每天打开电脑、点开手机，几秒钟里发生了几十亿次开关动作。这些动作有组织、有分工，从硅片上的晶体管一直排到屏幕上的像素。这本书要做的事，是把这条链条完整地走一遍。",
+      "全册十四章，从算盘和差分机讲到今天的云和人工智能，每个部件只说清楚它负责什么、为什么需要它、它和别的部件怎么衔接。读完它，你不会因此会修电脑，但再看一份配置单、一条技术新闻，或者一次莫名其妙的死机，你知道该往哪一层去找答案。"
+     ],
+     "subject": "计算机基础：计算机基础入门",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v1-intro.pdf",
+    "pages": 94,
+    "chapters": 14,
+    "has_readme": true
+   },
+   {
+    "dir": "hardware",
+    "bookjson": {
+     "title": "计算机组成原理",
+     "subtitle": "从晶体管到整机",
+     "series": "计算机基础",
+     "volume": "第二册　计算机组成原理",
+     "volume_no": 2,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v2-hardware.pdf",
+     "accent": "#2f5d8a",
+     "tagline": "拆开一台机器，看它如何运算",
+     "keywords": "计算机组成, CPU, 指令集, 缓存, 硬件",
+     "blurb": [
+      "同样一颗芯片，为什么有的程序跑得快，有的跑得慢？为什么内存比硬盘快上千倍，容量却小得多？为什么手机能待机一整天，台式机不行？这些问题的答案都在硬件里。",
+      "这一册从机箱里的零件讲起，一层层往下走到逻辑门和晶体管，再一层层回到整机的性能与功耗。讲清楚 CPU 怎样执行一条指令、缓存为什么有用、显卡为什么擅长并行，也讲清楚这些设计各自付出了什么代价。"
+     ],
+     "subject": "计算机基础：计算机组成原理",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v2-hardware.pdf",
+    "pages": 76,
+    "chapters": 11,
+    "has_readme": true
+   },
+   {
+    "dir": "os",
+    "bookjson": {
+     "title": "操作系统基础",
+     "subtitle": "看不见的管家",
+     "series": "计算机基础",
+     "volume": "第三册　操作系统基础",
+     "volume_no": 3,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v3-os.pdf",
+     "accent": "#2c6e63",
+     "tagline": "一台机器如何同时照顾很多程序",
+     "keywords": "操作系统, 进程, 内存管理, 文件系统, Linux",
+     "blurb": [
+      "电脑里最忙的那部分，你从来看不见。它决定哪个程序先运行、内存怎么分配、文件存在哪里、插上的 U 盘由谁来读。没有它，硬件只是一堆各自为政的零件。",
+      "这一册按开机顺序走一遍：从按下电源键到桌面出现，从进程调度到虚拟内存，从文件系统到设备驱动，最后落到权限、安全与几大主流系统的差别。读完它，任务管理器里那些看不懂的数字会变得有意义。"
+     ],
+     "subject": "计算机基础：操作系统基础",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v3-os.pdf",
+    "pages": 85,
+    "chapters": 12,
+    "has_readme": true
+   },
+   {
+    "dir": "virt",
+    "bookjson": {
+     "title": "虚拟机与容器技术",
+     "subtitle": "一台变多台，多台变一台",
+     "series": "计算机基础",
+     "volume": "第四册　虚拟机与容器技术",
+     "volume_no": 4,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v4-virt.pdf",
+     "accent": "#4a5b8c",
+     "tagline": "隔离出来的另一个世界",
+     "keywords": "虚拟机, 容器, Hypervisor, Docker, 云计算",
+     "blurb": [
+      "一台服务器上跑着几十个互不相识的租户，一台笔记本里同时开着 Windows 和 Linux，一份代码在你机器上能跑、到别人机器上也能跑。这些事的共同点，是把一台机器伪装成很多台。",
+      "这一册讲虚拟化：CPU、内存、设备分别怎么被骗过去，Hypervisor 在中间做什么，容器为什么更轻，云平台又是怎么把这些能力卖出去的。读完它，虚拟机、Docker、Kubernetes、云服务器这些词会落到同一张图上。"
+     ],
+     "subject": "计算机基础：虚拟机与容器技术",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v4-virt.pdf",
+    "pages": 77,
+    "chapters": 11,
+    "has_readme": true
+   },
+   {
+    "dir": "network",
+    "bookjson": {
+     "title": "计算机网络",
+     "subtitle": "从一根网线到互联网",
+     "series": "计算机基础",
+     "volume": "第五册　计算机网络",
+     "volume_no": 5,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v5-network.pdf",
+     "accent": "#1d6b8a",
+     "tagline": "信息如何跨过几千公里",
+     "keywords": "计算机网络, TCP/IP, HTTP, DNS, Wi-Fi, 网络安全",
+     "blurb": [
+      "打开一个网页，数据要穿过家里的路由器、运营商的光纤、几个机房，再从另一条路回来。整个过程不到一秒，中间没有任何人协调全局。",
+      "这一册从两台电脑连一根线讲起，沿着分层模型一路往上：电信号怎么变成帧，IP 怎么找到路，TCP 怎么保证不丢，DNS 怎么把名字变成地址，HTTPS 怎么防止别人偷看。最后落到家庭网络、网络诊断和常见攻击。"
+     ],
+     "subject": "计算机基础：计算机网络",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v5-network.pdf",
+    "pages": 84,
+    "chapters": 12,
+    "has_readme": true
+   },
+   {
+    "dir": "software",
+    "bookjson": {
+     "title": "编程与软件基础",
+     "subtitle": "从一行代码到一套系统",
+     "series": "计算机基础",
+     "volume": "第六册　编程与软件基础",
+     "volume_no": 6,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v6-software.pdf",
+     "accent": "#4d6b4a",
+     "tagline": "人怎样把想法写成能运行的东西",
+     "keywords": "编程入门, 编程语言, 数据结构, 数据库, Git, 软件工程",
+     "blurb": [
+      "软件是计算机里唯一不占重量的部分，也是最难看见的部分。一段代码如何变成能双击运行的图标，一个想法如何变成几百人协作的系统，中间有一套自己的规矩。",
+      "这一册讲写程序这件事的全貌：语言怎么选，源代码怎么变成机器码，数据怎么组织，数据库怎么存，代码怎么协作、测试和发布。不教具体语法，而是把每种工具解决什么问题讲清楚，方便你决定下一步学什么。"
+     ],
+     "subject": "计算机基础：编程与软件基础",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v6-software.pdf",
+    "pages": 70,
+    "chapters": 10,
+    "has_readme": true
+   }
+  ]
+ },
+ "硬件与计算机系列\\FPGA与芯片设计": {
+  "path": "E:\\Study\\硬件与计算机系列\\FPGA与芯片设计",
+  "books": [
+   {
+    "dir": "fpga",
+    "bookjson": {
+     "title": "FPGA 与芯片设计入门",
+     "subtitle": "从一粒沙到可编程逻辑",
+     "series": "FPGA 与芯片设计",
+     "volume": "第一册　入门",
+     "volume_no": 1,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v1-fpga-basics.pdf",
+     "accent": "#1f5f6b",
+     "tagline": "一颗芯片从哪里来，FPGA 又为什么能反复改写",
+     "keywords": "FPGA, 芯片设计, 集成电路, 可编程逻辑, LUT, 时序, SoC, 先进封装",
+     "subject": "FPGA 与芯片设计：入门",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版",
+     "blurb": [
+      "这套书讲芯片是怎样被设计出来的，也讲 FPGA 这颗特殊的芯片为什么能反复改写。第一册从一粒沙讲起，把材料、器件、电路、工具和产业串成一条线，让没有电子背景的读者也能看懂一颗芯片里到底有什么。",
+      "全册十六章，分四编。第一编讲来路，从晶体管到集成电路，再到 1984 年可编程逻辑阵列变成 FPGA 的那一步；第二编讲原理，用开关讲布尔逻辑，用查找表讲可编程，用比特流讲工具链；第三编讲应用，数字信号处理、处理器核、验证与调试；第四编看今天，先进工艺、先进封装、AI 加速器、开源 EDA 与云端 FPGA。"
+     ],
+     "volume_full": "第一册　FPGA 与芯片设计入门"
+    },
+    "pdf": "v1-fpga-basics.pdf",
+    "pages": 82,
+    "chapters": 16,
+    "has_readme": true
+   },
+   {
+    "dir": "rtl",
+    "bookjson": {
+     "title": "数字逻辑与 RTL 设计",
+     "subtitle": "把想法写成电路",
+     "series": "FPGA 与芯片设计",
+     "volume": "第二册　RTL 设计",
+     "volume_no": 2,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v2-rtl-design.pdf",
+     "accent": "#2b5d8c",
+     "tagline": "从真值表到可综合的 Verilog，从状态机到流水线",
+     "keywords": "数字逻辑, Verilog, RTL, 状态机, 流水线, 跨时钟域, 验证, 时序约束",
+     "subject": "FPGA 与芯片设计：数字逻辑与 RTL 设计",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版",
+     "blurb": [
+      "硬件描述语言写出来的不是程序，是电路。这一册讲的就是这句话背后的全部含义：一行赋值语句如何变成一片门，一个 if 如何变成一个多路选择器，一个时钟沿如何决定整块电路能跑多快。",
+      "全册十二章，从组合逻辑与数的表示讲起，经 Verilog 语法、时钟与状态机、流水线与片上存储，到跨时钟域、可综合写法、验证与时序收敛，最后落到一个完整模块怎样长成系统。"
+     ],
+     "volume_full": "第二册　数字逻辑与 RTL 设计"
+    },
+    "pdf": "v2-rtl-design.pdf",
+    "pages": 73,
+    "chapters": 12,
+    "has_readme": true
+   },
+   {
+    "dir": "silicon",
+    "bookjson": {
+     "title": "从 RTL 到硅片",
+     "subtitle": "芯片实现与 EDA 流程",
+     "series": "FPGA 与芯片设计",
+     "volume": "第三册　芯片实现",
+     "volume_no": 3,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v3-silicon-flow.pdf",
+     "accent": "#7a4a2f",
+     "tagline": "综合、布局、时钟树、布线、签核，一颗芯片落地要过的关",
+     "keywords": "芯片实现, 逻辑综合, 布局布线, 时钟树, 静态时序分析, 功耗, DFT, 签核, EDA",
+     "subject": "FPGA 与芯片设计：从 RTL 到硅片",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版",
+     "blurb": [
+      "RTL 写好只是开始。真正把一行代码变成硅片上一块方块的是后端流程：综合把逻辑变成标准单元，布局决定谁站在哪里，时钟树让几十万个触发器同时醒来，布线把信号一条条接上，最后还要过时序、功耗、可测性和物理验证几道关。",
+      "全册十二章，按一条真实的实现流程走：综合、静态时序分析、布局规划、布局与时钟树、布线、功耗与电源完整性、可测性设计、物理验证与签核、封装测试与良率、EDA 工具链、先进节点与设计成本。"
+     ],
+     "volume_full": "第三册　从 RTL 到硅片"
+    },
+    "pdf": "v3-silicon-flow.pdf",
+    "pages": 71,
+    "chapters": 12,
+    "has_readme": true
+   },
+   {
+    "dir": "frontier",
+    "bookjson": {
+     "title": "先进芯片与前沿技术",
+     "subtitle": "摩尔定律之后的道路",
+     "series": "FPGA 与芯片设计",
+     "volume": "第四册　前沿技术",
+     "volume_no": 4,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v4-frontier.pdf",
+     "accent": "#4a3f7a",
+     "tagline": "封装、异构、存算一体、硅光与开源硬件",
+     "keywords": "先进封装, Chiplet, 3D 集成, AI 芯片, 存算一体, 硅光, GAA, RISC-V, 开源 EDA",
+     "subject": "FPGA 与芯片设计：先进芯片与前沿技术",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版",
+     "blurb": [
+      "晶体管变小越来越难，芯片的进步开始从别的地方来：把几颗小芯片封在一起，把存储叠在计算上面，把计算放进存储阵列里，用光代替铜线，用开源工具重做一遍设计流程。",
+      "全册十章，分三编。第一编讲延续摩尔定律的工程手段，先进封装、Chiplet 与三维集成；第二编讲新的计算方式，AI 芯片、存算一体、硅光与新器件；第三编讲生态，RISC-V 与开源硬件、高层次综合与敏捷开发，最后看未来十年。"
+     ],
+     "volume_full": "第四册　先进芯片与前沿技术"
+    },
+    "pdf": "v4-frontier.pdf",
+    "pages": 58,
+    "chapters": 10,
+    "has_readme": true
+   }
+  ]
+ },
+ "硬件与计算机系列\\编译原理": {
+  "path": "E:\\Study\\硬件与计算机系列\\编译原理",
+  "books": [
+   {
+    "dir": "basic",
+    "bookjson": {
+     "title": "编译原理入门",
+     "subtitle": "从源代码到机器码",
+     "series": "编译原理",
+     "volume": "第一册　编译原理入门",
+     "volume_no": 1,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v1-basics.pdf",
+     "accent": "#1f4e79",
+     "tagline": "你写的一行代码，怎样变成机器听得懂的话",
+     "keywords": "编译原理, 编译器, 入门, 词法分析, 语法分析, 优化, 代码生成",
+     "blurb": [
+      "这本书讲一件平时看不见的事：你写下的一行代码，怎样被翻译成机器能执行的指令。从词法分析和语法树，到中间表示、优化和寄存器分配，整条流水线在这里走一遍，只讲清每个环节在解决什么问题，不推公式。",
+      "全册十四章，分四编。第一编交代编译器为什么会存在、六十年里如何演化；第二编讲前端怎样读懂源程序；第三编讲中端和后端怎样把代码变快、变成机器码；第四编看今天的解释器、JIT、多级 IR 与机器学习辅助编译。读完它，你再看一条编译错误、一个优化选项、一份构建日志，会知道背后发生了什么。"
+     ],
+     "subject": "编译原理：编译原理入门",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v1-basics.pdf",
+    "pages": 78,
+    "chapters": 14,
+    "has_readme": true
+   },
+   {
+    "dir": "parsing",
+    "bookjson": {
+     "title": "词法与语法分析",
+     "subtitle": "把文本读成结构",
+     "series": "编译原理",
+     "volume": "第二册　词法与语法分析",
+     "volume_no": 2,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v2-parsing.pdf",
+     "accent": "#1f4e79",
+     "tagline": "从一串字符，到一棵语法树",
+     "keywords": "词法分析, 语法分析, 正则表达式, 有限自动机, LL, LR, 解析器",
+     "blurb": [
+      "词法与语法分析是编译器的入口，也是形式语言理论最落地的地方。这一册从一段文本如何被切成记号讲起，把正则表达式、有限自动机、上下文无关文法、LL 与 LR 分析一条线走通，再讲到 yacc、ANTLR 这些工具内部到底做了什么。",
+      "除了原理，也写工程上的取舍：手写扫描器为什么常常比生成的更快，冲突该怎么调，错误消息为什么难写，IDE 里那份永远不结束的增量解析又是怎么回事。"
+     ],
+     "subject": "编译原理：词法与语法分析",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v2-parsing.pdf",
+    "pages": 62,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "semantics",
+    "bookjson": {
+     "title": "语义分析与类型系统",
+     "subtitle": "让程序讲得通",
+     "series": "编译原理",
+     "volume": "第三册　语义分析与类型系统",
+     "volume_no": 3,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v3-semantics.pdf",
+     "accent": "#1f4e79",
+     "tagline": "名字指向哪里，类型说明了什么",
+     "keywords": "语义分析, 类型系统, 符号表, 类型推导, 泛型, 子类型",
+     "blurb": [
+      "编译器读懂语法之后，还要回答更深的问题：这个名字指的是哪个变量，这个表达式是什么类型，这次赋值会不会把整数塞进字符串里。这一册讲语义分析与类型系统，从符号表和作用域开始，一直讲到泛型、类型推导与子类型。",
+      "重点不在背类型规则，而在理解规则为什么这么定，以及它怎样影响语言设计。读完你会明白为什么有些语言要求写类型标注，为什么有的类型错误拖到运行时才报，为什么泛型在 C++ 和 Java 里的实现差得那么远。"
+     ],
+     "subject": "编译原理：语义分析与类型系统",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v3-semantics.pdf",
+    "pages": 64,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "ir",
+    "bookjson": {
+     "title": "中间表示与优化",
+     "subtitle": "把代码越改越快",
+     "series": "编译原理",
+     "volume": "第四册　中间表示与优化",
+     "volume_no": 4,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v4-ir.pdf",
+     "accent": "#1f4e79",
+     "tagline": "编译器在中间地带做的那些手术",
+     "keywords": "中间表示, SSA, 数据流分析, 编译优化, LLVM, MLIR",
+     "blurb": [
+      "中间表示是编译器的中枢。前端把各种语言翻译成它，后端从它生成各种机器码，优化则在它身上反复打磨。这一册讲三地址码、控制流图、数据流分析和 SSA，讲常量传播、内联、循环优化这些常见变换到底在改什么。",
+      "同时强调一件容易被忽略的事：优化必须保持语义不变。所以还要谈别名分析、编译器自身的 bug、翻译验证，以及 LLVM 与 MLIR 这套现代基础设施如何组织成千上万个 pass。"
+     ],
+     "subject": "编译原理：中间表示与优化",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v4-ir.pdf",
+    "pages": 62,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "codegen",
+    "bookjson": {
+     "title": "代码生成与后端",
+     "subtitle": "落到真实机器上",
+     "series": "编译原理",
+     "volume": "第五册　代码生成与后端",
+     "volume_no": 5,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v5-codegen.pdf",
+     "accent": "#1f4e79",
+     "tagline": "寄存器不够用的时候，编译器怎么办",
+     "keywords": "代码生成, 寄存器分配, 指令选择, 调用约定, 链接, 后端",
+     "blurb": [
+      "前端决定程序能不能被读懂，后端决定它跑得多快。这一册从中间表示出发，讲指令选择、寄存器分配、指令调度、调用约定，一直讲到目标文件、链接器和加载器，也就是一段代码怎样变成硬盘上那个能双击运行的文件。",
+      "书里用 x86、ARM、RISC-V 做对照，说明不同机器为什么催生不同的后端策略；也谈 SIMD、GPU 和内存模型给后端带来的新约束。最后回到工程：调试信息、性能回归、跨平台适配，这些活儿占掉后端工程师大部分时间。"
+     ],
+     "subject": "编译原理：代码生成与后端",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v5-codegen.pdf",
+    "pages": 60,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "runtime",
+    "bookjson": {
+     "title": "解释器、虚拟机与即时编译",
+     "subtitle": "边跑边译",
+     "series": "编译原理",
+     "volume": "第六册　解释器、虚拟机与即时编译",
+     "volume_no": 6,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v6-runtime.pdf",
+     "accent": "#1f4e79",
+     "tagline": "不生成可执行文件，程序也能跑得很快",
+     "keywords": "解释器, 字节码, 虚拟机, 垃圾回收, JIT, WebAssembly",
+     "blurb": [
+      "不是所有程序都要提前编译。很多语言选择先翻译成字节码，运行时再解释或即时编译，这条路撑起了 Java、JavaScript、Python、Lua 和 WebAssembly。这一册讲解释器如何工作，字节码如何设计，垃圾回收如何与编译器配合，JIT 又如何判断哪些代码值得优化、什么时候退回解释执行。",
+      "读完之后，你对“为什么这个程序启动慢”“为什么预热之后变快”“为什么同样的代码在两种运行时上性能差一倍”这类问题，会有具体的答案。"
+     ],
+     "subject": "编译原理：解释器、虚拟机与即时编译",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v6-runtime.pdf",
+    "pages": 59,
+    "chapters": 9,
+    "has_readme": true
+   }
+  ]
+ },
+ "前沿科技系列\\脑机接口技术": {
+  "path": "E:\\Study\\前沿科技系列\\脑机接口技术",
+  "books": [
+   {
+    "dir": "basics",
+    "bookjson": {
+     "title": "脑机接口技术入门",
+     "subtitle": "从脑电波到思想控制",
+     "series": "脑机接口技术",
+     "volume": "脑机接口技术入门",
+     "volume_no": 1,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v1-bci-basics.pdf",
+     "accent": "#2a5d7c",
+     "tagline": "人只要想一想，机器就能动起来，这件事已经做到了哪一步",
+     "keywords": "脑机接口,BCI,脑电,神经假体,Neuralink,脑解码,神经调控,入门",
+     "blurb": [
+      "这本书讲一件听起来像科幻、其实已经在病房里发生的事：人不动手、不开口，只靠大脑发出的电信号，让机械臂、光标、语音合成器替自己行动。书里从一位闭锁综合征病人的处境讲起，把脑机接口拆成取信号、读意图、把结果送回大脑三段，说明每一段难在哪里。",
+      "全册十二章，分四编。第一编讲脑机接口是什么、大脑怎样产生可读的信号、这一百年里关键的人与事；第二编讲五条取信号的技术路线、电极与前端电路、解码流水线、刺激与反馈；第三编看临床与医院之外的应用；第四编看 2020 年代的高通道植入、血管内支架电极、超声与人工智能解码，以及伦理、监管和产业。"
+     ],
+     "subject": "脑机接口技术：入门",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版",
+     "volume_full": "第一册　脑机接口技术入门"
+    },
+    "pdf": "v1-bci-basics.pdf",
+    "pages": 66,
+    "chapters": 12,
+    "has_readme": true
+   },
+   {
+    "dir": "signals",
+    "bookjson": {
+     "title": "神经信号与解码算法",
+     "subtitle": "从放电到意图",
+     "series": "脑机接口技术",
+     "volume": "神经信号与解码算法",
+     "volume_no": 2,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v2-neural-decoding.pdf",
+     "accent": "#2f6f73",
+     "tagline": "同样的神经信号，为什么有的系统能用，有的只能停在论文里",
+     "keywords": "神经信号,锋电位分类,EEG,LFP,解码算法,深度学习,迁移学习,脑机接口",
+     "blurb": [
+      "脑机接口的成败，一半在电极，一半在算法。这一册把从原始电压到动作指令的每一步拆开：信号里混着什么，怎样去掉工频、眼电和运动伪迹，锋电位怎样归到不同神经元，特征怎样从时域、频域走到学习到的表示，解码器又怎样从线性判别一路发展到循环网络与 Transformer。",
+      "全册九章。前三章讲信号本身与清洗，中间三章讲特征与解码器，后三章讲语言解码、跨天跨人的迁移，以及为什么离线准确率很高、戴上却不好用。书里不堆公式，重点说清每个方法在解决什么问题、失败时是什么样子。"
+     ],
+     "subject": "脑机接口技术：神经信号与解码",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版",
+     "volume_full": "第二册　神经信号与解码算法"
+    },
+    "pdf": "v2-neural-decoding.pdf",
+    "pages": 49,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "devices",
+    "bookjson": {
+     "title": "电极、芯片与植入系统",
+     "subtitle": "把接口做进大脑",
+     "series": "脑机接口技术",
+     "volume": "电极、芯片与植入系统",
+     "volume_no": 3,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v3-bci-devices.pdf",
+     "accent": "#6a4a6e",
+     "tagline": "一根比头发还细的电极，怎样在脑子里工作十年",
+     "keywords": "神经电极,CMOS,神经芯片,无线供能,封装,植入手术,刺激器,可靠性",
+     "blurb": [
+      "把电极放进大脑，是脑机接口里最硬的一步。组织会把异物包起来，盐水和电流会腐蚀金属，导线要穿过皮肤，芯片要在几毫瓦的预算里放大微伏信号，封装要保证十年不进水。这一册讲的就是这些工程问题，以及工程师用什么办法对付它们。",
+      "全册九章。从电极与组织的界面讲起，经柔性材料、高密度探头、CMOS 前端、无线供能与遥测、气密封装，到植入手术、刺激器安全，最后讲一颗样机怎样变成能上市的产品。书里用 Utah 阵列、Neuropixels、Neuralink N1、Synchron Stentrode 这些真实器件做例子。"
+     ],
+     "subject": "脑机接口技术：器件与系统",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版",
+     "volume_full": "第三册　电极、芯片与植入系统"
+    },
+    "pdf": "v3-bci-devices.pdf",
+    "pages": 50,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "frontier",
+    "bookjson": {
+     "title": "闭环调控与产业前沿",
+     "subtitle": "从实验室到病床边",
+     "series": "脑机接口技术",
+     "volume": "闭环调控与产业前沿",
+     "volume_no": 4,
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v4-bci-frontier.pdf",
+     "accent": "#7a4a2f",
+     "tagline": "记录、理解、刺激，当这三件事连成毫秒级的回路",
+     "keywords": "闭环刺激,自适应DBS,语音神经假体,视觉假体,神经基础模型,脑机接口产业,神经伦理",
+     "blurb": [
+      "脑机接口正在从单向读取走向双向闭环：设备一边记录，一边判断，一边刺激，把异常的网络活动拉回正常。这一册讲闭环调控、语音与视觉重建、记忆干预、神经基础模型这些前沿方向，也讲它们离临床还有多远。",
+      "全册九章。前三章讲闭环与自适应调控，中间三章讲语言、视觉、记忆与认知，后三章讲神经基础模型、非侵入式新边界，以及产业、监管与伦理。书里把已经发表的人体结果和公司的宣传分开写，哪些经过了同行评议，哪些还只是演示，交代清楚。"
+     ],
+     "subject": "脑机接口技术：闭环与产业",
+     "cover": "images/cover.jpg",
+     "edition": "2026 年第一版",
+     "volume_full": "第四册　闭环调控与产业前沿"
+    },
+    "pdf": "v4-bci-frontier.pdf",
+    "pages": 51,
+    "chapters": 9,
+    "has_readme": true
+   }
+  ]
+ },
+ "前沿科技系列\\新旧金融与价值博弈": {
+  "path": "E:\\Study\\前沿科技系列\\新旧金融与价值博弈",
+  "books": [
+   {
+    "dir": "intro",
+    "bookjson": {
+     "title": "从贝壳到比特",
+     "subtitle": "加密货币、区块链与衍生品入门",
+     "series": "新旧金融与价值博弈",
+     "volume": "从贝壳到比特",
+     "volume_no": 1,
+     "volume_full": "第一册　从贝壳到比特",
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v1-shell-to-bit.pdf",
+     "accent": "#8a6329",
+     "tagline": "钱从来没有实体，它一直是一本账",
+     "keywords": "区块链,加密货币,比特币,以太坊,稳定币,点对点网络,期货,入门",
+     "blurb": [
+      "这本书从一次普通的跨境汇款讲起，把新老两套金融放在同一张桌子上看。前半本讲钱怎样从贝壳、白银走到银行账户，一本中心化的账本为什么会遇到双花、信任和清算这三道难题；后半本讲密码学、点对点网络和共识怎样拼出一本不需要中心的新账，比特币、以太坊、稳定币和链上借贷各自解决了什么，又留下了什么。",
+      "全书十二章，分四编。读完这一册，你应该能听懂新闻里的绝大多数名词，知道一条链从交易到确认经过哪些环节，也能说清期货这张合约和链上代币在哪些地方其实是同一件事。"
+     ],
+     "subject": "新旧金融与价值博弈：从贝壳到比特",
+     "cover": "images/cover.jpg",
+     "cover_overlay": true,
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v1-shell-to-bit.pdf",
+    "pages": 62,
+    "chapters": 12,
+    "has_readme": true
+   },
+   {
+    "dir": "bitcoin-p2p",
+    "bookjson": {
+     "title": "比特币与点对点网络",
+     "subtitle": "一条链怎样在没有中心的地方运转",
+     "series": "新旧金融与价值博弈",
+     "volume": "比特币与点对点网络",
+     "volume_no": 2,
+     "volume_full": "第二册　比特币与点对点网络",
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v2-bitcoin-p2p.pdf",
+     "accent": "#8a6329",
+     "tagline": "没有服务器，没有管理员，一本账照样能对齐",
+     "keywords": "比特币,UTXO,脚本,点对点网络,DHT,Kademlia,女巫攻击,矿池,全节点",
+     "blurb": [
+      "这一册把比特币拆到底层，也把支撑它的点对点网络单独讲清楚。交易长什么样，脚本怎样验证一笔花费，区块头里为什么要放一棵梅克尔树；Napster、Gnutella、BitTorrent 各自栽在哪一步，Kademlia 怎样在几十万个节点里找到目标，比特币的传话协议又为什么比想象中保守。",
+      "最后两章落到手上：跑一个全节点，用命令行和 Python 读一笔原始交易，自己算一遍手续费和找零。看懂这些，再听到“链上数据”四个字就不会发虚。"
+     ],
+     "subject": "新旧金融与价值博弈：比特币与点对点网络",
+     "cover": "images/cover.jpg",
+     "cover_overlay": true,
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v2-bitcoin-p2p.pdf",
+    "pages": 50,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "chain-eng",
+    "bookjson": {
+     "title": "区块链工程与智能合约",
+     "subtitle": "从账户模型到可编程金融",
+     "series": "新旧金融与价值博弈",
+     "volume": "区块链工程与智能合约",
+     "volume_no": 3,
+     "volume_full": "第三册　区块链工程与智能合约",
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v3-chain-engineering.pdf",
+     "accent": "#8a6329",
+     "tagline": "代码一旦上链，改一个字都要重来",
+     "keywords": "以太坊,EVM,Solidity,ERC-20,清算,AMM,Rollup,跨链桥,审计",
+     "blurb": [
+      "这一册是写给动手的人的。账户模型和 UTXO 差在哪里，EVM 为什么把每一步运算都标价，一份合约从源码到链上要经过哪些环节；代币标准、借贷协议的清算线、自动做市商的那条曲线，都可以自己写一遍再测一遍。",
+      "后半本讲代价：重入、预言机操纵、闪电贷、MEV，以及 Rollup 和跨链桥把信任搬到了哪里。工程上的事，出问题几乎都不是因为不懂原理，而是因为少想了一步。"
+     ],
+     "subject": "新旧金融与价值博弈：区块链工程与智能合约",
+     "cover": "images/cover.jpg",
+     "cover_overlay": true,
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v3-chain-engineering.pdf",
+    "pages": 54,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "crypto-market",
+    "bookjson": {
+     "title": "加密市场的价格与博弈",
+     "subtitle": "交易所、流动性、链上数据与量化",
+     "series": "新旧金融与价值博弈",
+     "volume": "加密市场的价格与博弈",
+     "volume_no": 4,
+     "volume_full": "第四册　加密市场的价格与博弈",
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v4-crypto-market.pdf",
+     "accent": "#8a6329",
+     "tagline": "二十四小时不休市的市场，错在哪里都会被放大",
+     "keywords": "订单簿,永续合约,资金费率,滑点,链上数据,杠杆,爆仓,回测,托管,合规",
+     "blurb": [
+      "加密市场没有收盘，也没有涨跌停，同一份资产在十几个场所同时报价。这一册讲价格是怎样被撮合出来的，现货、永续和交割合约的关系，交易所靠什么赚钱，流动性不足时一笔单子会把价格推多远。",
+      "后半本转向方法：链上数据能回答哪些问题，杠杆和波动率怎样互相喂养出连环爆仓，回测里最常见的几种自欺，以及托管、对手方与合规这些不性感但决定生死的事。"
+     ],
+     "subject": "新旧金融与价值博弈：加密市场的价格与博弈",
+     "cover": "images/cover.jpg",
+     "cover_overlay": true,
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v4-crypto-market.pdf",
+    "pages": 48,
+    "chapters": 9,
+    "has_readme": true
+   },
+   {
+    "dir": "futures",
+    "bookjson": {
+     "title": "大宗商品与期货",
+     "subtitle": "基差、套保、交割与仓位管理",
+     "series": "新旧金融与价值博弈",
+     "volume": "大宗商品与期货",
+     "volume_no": 5,
+     "volume_full": "第五册　大宗商品与期货",
+     "author": "Dr. Dezeming",
+     "year": "2026",
+     "pdf": "v5-commodities-futures.pdf",
+     "accent": "#8a6329",
+     "tagline": "一份合约，把三个月后的价格搬到了今天",
+     "keywords": "期货,套期保值,基差,期限结构,交割,仓单,套利,期权,保证金,强平",
+     "blurb": [
+      "榨油厂担心三个月后大豆涨价，钢厂担心库存跌价，两边都需要一个把未来价格锁住的工具。这一册从一船大豆讲起，把合约条款、保证金与逐日盯市、套期保值为什么把价格风险换成了基差风险，一层层拆开。",
+      "后半本讲价格的结构和手上的纪律：期限结构在说什么，交割与仓单怎样把现货接进交易所，期现与跨期套利赚的是哪一段钱，期权怎样当保险费花，以及杠杆之下仓位该怎样管。"
+     ],
+     "subject": "新旧金融与价值博弈：大宗商品与期货",
+     "cover": "images/cover.jpg",
+     "cover_overlay": true,
+     "edition": "2026 年第一版"
+    },
+    "pdf": "v5-commodities-futures.pdf",
+    "pages": 53,
+    "chapters": 10,
     "has_readme": true
    }
   ]

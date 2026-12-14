@@ -371,8 +371,10 @@
 
   function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ' '); }
 
-  var searchIndex = DATA.map(function (s) {
-    return {
+  /* 按系列名建索引：分类页只渲染本类目的系列，不能用全局下标去取 */
+  var searchIndex = {};
+  DATA.forEach(function (s) {
+    searchIndex[s.name] = {
       name: s.name,
       seriesHit: norm(s.name + ' ' + s.subtitle + ' ' + s.intro.join(' ')),
       books: s.books.map(function (b) { return norm(b.title + ' ' + b.one); })
@@ -385,8 +387,7 @@
     var shownSeries = 0;
 
     sections.forEach(function (sec) {
-      var i = +sec.id.slice(1) - 1;
-      var idx = searchIndex[i];
+      var idx = searchIndex[sec.getAttribute('data-name')];
       if (!idx) return;
       var seriesHit = q && idx.seriesHit.indexOf(q) >= 0;
       var visible = 0;

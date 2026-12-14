@@ -720,7 +720,7 @@ button { font: inherit; color: inherit; }
   color: var(--muted);
 }
 
-/* ---------- 首页：四类书目 ---------- */
+/* ---------- 首页：分类书目 ---------- */
 
 .cat-rows { display: grid; gap: 18px; }
 .cat-row {
