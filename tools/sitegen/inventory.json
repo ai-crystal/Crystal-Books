@@ -170,7 +170,7 @@
      "pdf": "v1-beginner.pdf"
     },
     "pdf": "v1-beginner.pdf",
-    "pages": 212,
+    "pages": 213,
     "chapters": 20,
     "has_readme": true
    },
@@ -188,7 +188,7 @@
      "pdf": "v2-color-science.pdf"
     },
     "pdf": "v2-color-science.pdf",
-    "pages": 211,
+    "pages": 212,
     "chapters": 12,
     "has_readme": true
    },
@@ -206,7 +206,7 @@
      "pdf": "v3-hdr-tech.pdf"
     },
     "pdf": "v3-hdr-tech.pdf",
-    "pages": 216,
+    "pages": 217,
     "chapters": 12,
     "has_readme": true
    }
@@ -1002,10 +1002,10 @@
    {
     "dir": "basics",
     "bookjson": {
-     "series": "同一张世界的地图　三部曲",
+     "series": "世界知识表征模型　三部曲",
      "series_slug": "JEPA-World-Knowledge-Model",
-     "title": "同一张世界的地图·入门篇",
-     "cover_title": "同一张世界的地图",
+     "title": "世界知识表征模型·入门篇",
+     "cover_title": "世界知识表征模型",
      "volume": "01",
      "volume_name": "入门篇",
      "subtitle": "从语言模型到 JEPA 的第一课",
@@ -1056,17 +1056,17 @@
      "back_title_short": "入门篇"
     },
     "pdf": "v1-basics.pdf",
-    "pages": 144,
+    "pages": 147,
     "chapters": 13,
     "has_readme": true
    },
    {
     "dir": "practice",
     "bookjson": {
-     "series": "同一张世界的地图　三部曲",
+     "series": "世界知识表征模型　三部曲",
      "series_slug": "JEPA-World-Knowledge-Model",
-     "title": "同一张世界的地图·进阶篇",
-     "cover_title": "同一张世界的地图",
+     "title": "世界知识表征模型·进阶篇",
+     "cover_title": "世界知识表征模型",
      "volume": "02",
      "volume_name": "进阶篇",
      "subtitle": "联合嵌入预测的训练与工程",
@@ -1117,17 +1117,17 @@
      "back_title_short": "进阶篇"
     },
     "pdf": "v2-practice.pdf",
-    "pages": 140,
+    "pages": 141,
     "chapters": 12,
     "has_readme": true
    },
    {
     "dir": "theory",
     "bookjson": {
-     "series": "同一张世界的地图　三部曲",
+     "series": "世界知识表征模型　三部曲",
      "series_slug": "JEPA-World-Knowledge-Model",
-     "title": "同一张世界的地图·专业篇",
-     "cover_title": "同一张世界的地图",
+     "title": "世界知识表征模型·专业篇",
+     "cover_title": "世界知识表征模型",
      "volume": "03",
      "volume_name": "专业篇",
      "subtitle": "柏拉图表征定理与它的边界",
@@ -1178,7 +1178,7 @@
      "back_title_short": "专业篇"
     },
     "pdf": "v3-theory.pdf",
-    "pages": 123,
+    "pages": 128,
     "chapters": 11,
     "has_readme": true
    }
@@ -1337,7 +1337,7 @@
    {
     "dir": "beginner",
     "bookjson": {
-     "title": "远程之门",
+     "title": "服务器与后端远程技术",
      "subtitle": "远程操作入门",
      "pdf": "v1-beginner.pdf",
      "author": "Dr. Dezeming",
@@ -1345,35 +1345,35 @@
      "toc_sections": true
     },
     "pdf": "v1-beginner.pdf",
-    "pages": 116,
+    "pages": 119,
     "chapters": 23,
     "has_readme": true
    },
    {
     "dir": "intermediate",
     "bookjson": {
-     "title": "远程之门",
+     "title": "服务器与后端远程技术",
      "subtitle": "远程操作的技术细节（进阶）",
      "pdf": "v2-intermediate.pdf",
      "author": "Dr. Dezeming",
      "year": "2026"
     },
     "pdf": "v2-intermediate.pdf",
-    "pages": 195,
+    "pages": 200,
     "chapters": 18,
     "has_readme": true
    },
    {
     "dir": "deep",
     "bookjson": {
-     "title": "远程之门",
+     "title": "服务器与后端远程技术",
      "subtitle": "协议、密码学与实现细节",
      "pdf": "v3-deep.pdf",
      "author": "Dr. Dezeming",
      "year": "2026"
     },
     "pdf": "v3-deep.pdf",
-    "pages": 56,
+    "pages": 59,
     "chapters": 6,
     "has_readme": true
    }
@@ -1418,7 +1418,7 @@
      "backcover": "backcover.jpg"
     },
     "pdf": "v2-advanced.pdf",
-    "pages": 149,
+    "pages": 150,
     "chapters": 12,
     "has_readme": true
    },
@@ -2792,7 +2792,7 @@
      "back_tags": "神经元　·　感知机　·　卷积网络　·　可视化<br>归因　·　探针　·　电路　·　叠加　·　稀疏自编码器"
     },
     "pdf": "v1-seeing-the-black-box.pdf",
-    "pages": 122,
+    "pages": 181,
     "chapters": 19,
     "has_readme": true
    },
@@ -2812,7 +2812,7 @@
      "back_tags": "特征方向　·　叠加　·　字典学习　·　跨层转码器<br>注意力电路　·　因果干预　·　自动归因"
     },
     "pdf": "v2-features-circuits.pdf",
-    "pages": 86,
+    "pages": 127,
     "chapters": 13,
     "has_readme": true
    },
@@ -2832,7 +2832,7 @@
      "back_tags": "线性探针　·　相似度　·　本征维度　·　概念几何<br>因果追踪　·　世界模型　·　多模态　·　普适性"
     },
     "pdf": "v3-geometry-of-representation.pdf",
-    "pages": 79,
+    "pages": 119,
     "chapters": 11,
     "has_readme": true
    },
@@ -2852,7 +2852,7 @@
      "back_tags": "忠实性　·　评测　·　审计　·　探针监控<br>欺骗检测　·　模型编辑　·　人机沟通　·　法规"
     },
     "pdf": "v4-limits-of-explanation.pdf",
-    "pages": 69,
+    "pages": 105,
     "chapters": 11,
     "has_readme": true
    }
@@ -3599,7 +3599,7 @@
      "edition": "2026 年第一版"
     },
     "pdf": "v2-bitcoin-p2p.pdf",
-    "pages": 50,
+    "pages": 49,
     "chapters": 9,
     "has_readme": true
    },
@@ -3686,7 +3686,7 @@
      "edition": "2026 年第一版"
     },
     "pdf": "v5-commodities-futures.pdf",
-    "pages": 53,
+    "pages": 52,
     "chapters": 10,
     "has_readme": true
    }
