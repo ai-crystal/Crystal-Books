@@ -261,7 +261,7 @@
      ]
     },
     "pdf": "v2-pro.pdf",
-    "pages": 404,
+    "pages": 570,
     "chapters": 35,
     "has_readme": true
    }
@@ -1472,7 +1472,7 @@
      "keywords": "C++, 插件系统, 动态库, 事件总线, 钩子, 组件化"
     },
     "pdf": "v1-basics.pdf",
-    "pages": 128,
+    "pages": 135,
     "chapters": 12,
     "has_readme": true
    },
@@ -1501,7 +1501,7 @@
      "keywords": "微内核, 扩展点, 事件总线, 进程隔离, 渲染服务, 插件架构"
     },
     "pdf": "v2-architecture.pdf",
-    "pages": 118,
+    "pages": 123,
     "chapters": 11,
     "has_readme": true
    },
@@ -1530,7 +1530,7 @@
      "keywords": "组件模板, 契约包, 持续集成, 代码签名, 灰度发布, 可观测性"
     },
     "pdf": "v3-engineering.pdf",
-    "pages": 122,
+    "pages": 127,
     "chapters": 11,
     "has_readme": true
    },
@@ -1559,7 +1559,7 @@
      "keywords": "设计模式, 创建型, 结构型, 行为型, 软件设计, C++"
     },
     "pdf": "v4-patterns.pdf",
-    "pages": 201,
+    "pages": 206,
     "chapters": 23,
     "has_readme": true
    }
@@ -1588,7 +1588,7 @@
      ]
     },
     "pdf": "v1-intro.pdf",
-    "pages": 141,
+    "pages": 150,
     "chapters": 15,
     "has_readme": true
    },
@@ -1612,7 +1612,7 @@
      ]
     },
     "pdf": "v2-pro.pdf",
-    "pages": 322,
+    "pages": 344,
     "chapters": 28,
     "has_readme": true
    }
