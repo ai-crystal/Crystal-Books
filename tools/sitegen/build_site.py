@@ -131,7 +131,7 @@ CATEGORIES = [
     },
 ]
 
-UNAVAILABLE = {"光的语言", "新旧金融与价值博弈"}
+UNAVAILABLE = {"光的语言"}
 
 BG_DIR = os.path.join(OUT, "assets", "bg")
 

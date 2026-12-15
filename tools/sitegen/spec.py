@@ -781,7 +781,7 @@ SERIES.append({
     },
 })
 
-# 仓库与站点尚未创建（README 里预留了 New-Old-Finance 地址），先按“整理中”收录，不放链接。
+# 站点与仓库已开通（2026-12-14 起 Pages 可访问），按正式系列收录。
 SERIES.append({
     "path": r"E:\Study\前沿科技系列\新旧金融与价值博弈",
     "name": "新旧金融与价值博弈",
@@ -798,8 +798,8 @@ SERIES.append({
         "只想弄明白新闻里的名词：第一册第十二章，配合各册术语表查阅。",
     ],
     "theme": "#8a6329",
-    "site": "",
-    "repo": "",
+    "site": "https://ai-crystal.github.io/New-Finance/",
+    "repo": "https://github.com/ai-crystal/New-Finance",
     "order": ["intro", "bitcoin-p2p", "chain-eng", "crypto-market", "futures"],
     "titles": {
         "intro": "从贝壳到比特",
