@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 tools/sitegen/update.log
+# 闲置的 3D 探索模式（2026-12-21 起停用），只留在本机，不随站点提交或发布
+parked/

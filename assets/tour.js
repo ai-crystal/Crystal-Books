@@ -28,7 +28,7 @@
       pad: 10, title: '五类书目', text: '点任意一行进入该类目，里面按系列列出每一册。',
       el: function () { return document.querySelector(narrow() ? '.cat-row .cat-name' : '.cat-row'); }
     },
-    { sel: '.notice-inner', pad: 6, title: '撰写方式', text: '所有书由 AI 与人工共同撰写；书脊上带“已人工审核”的册子已经人工校准。' },
+    { sel: '.notice-inner', pad: 6, title: '撰写方式', text: '全书由 AI-Agent 撰写并经人工审校；带“已人工审核”的册子已经人工校准。' },
     { sel: '#all-series .all-item', pad: 8, title: '全部系列一览', text: '全部系列按类目列在这里，点一行直达该系列目录。' },
     {
       pad: 6, title: '使用说明', text: '这四步就是全部流程。想再看一遍引导，点“开始导览”。',

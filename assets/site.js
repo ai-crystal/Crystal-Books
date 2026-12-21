@@ -157,7 +157,9 @@
     if (rv) {
       var n = 0;
       DATA.forEach(function (s) { s.books.forEach(function (b) { if (b.reviewed) n++; }); });
-      rv.textContent = n ? '目前已有 ' + n + ' 册完成人工审核' : '';
+      var box = rv.closest('.notice-count');
+      if (n) { rv.textContent = String(n); }
+      else if (box) { box.style.display = 'none'; }
     }
   }
 

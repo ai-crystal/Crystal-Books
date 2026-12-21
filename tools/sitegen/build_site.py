@@ -241,10 +241,6 @@ def main():
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
         <a class="ghost" href="#all-series">全部系列一览</a>
-        <a class="ghost is-explore" href="explore.html">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><ellipse cx="12" cy="12" rx="9.6" ry="4.1" transform="rotate(-28 12 12)"/></svg>
-          进入探索模式
-        </a>
       </div>
       <dl class="hero-stats" id="hero-stats"></dl>
     </div>
@@ -252,12 +248,11 @@ def main():
   </section>
 
   <section class="notice" aria-label="撰写方式">
-    <div class="wrap notice-inner">
-      <p class="notice-text">本网站收录的所有书籍，均由本人自主设计与调优的 <b>AI-Agent</b> 撰写。
-        全书内容严格对照权威文献与学术论文进行交叉核验，并历经逐字逐句的人工审校与深度扩充，
-        旨在为您呈现严谨、可靠的高质量阅读体验。完成人工审核校准的书目会标记
-        <span class="ok-chip">已人工审核</span>。</p>
-      <p class="notice-count" id="reviewed-count"></p>
+    <div class="wrap">
+      <div class="notice-inner">
+        <p class="notice-text">本网站收录的所有书籍，均由本人自主设计与调优的 <b>AI-Agent</b> 撰写。全书内容严格对照权威文献与学术论文进行交叉核验，并历经逐字逐句的人工审校与深度扩充，旨在为您呈现严谨、可靠的高质量阅读体验。完成人工审核校准的书目会标记 <span class="ok-chip">已人工审核</span>。</p>
+        <p class="notice-count"><b id="reviewed-count"></b><span>册已完成人工审核</span></p>
+      </div>
     </div>
   </section>
 
@@ -304,30 +299,6 @@ def main():
     <div class="all-list" id="all-series-list"></div>
   </section>'''
 
-    # 探索模式：把全部门电压成 {cat, name, theme, books:[{t,o,c,u}]}
-    explore_series = []
-    for s in series:
-        explore_series.append({
-            "cat": s["cat"],
-            "name": s["name"],
-            "theme": s["theme"],
-            "books": [{"t": b["title"], "o": b["one"], "c": b["chapters"], "u": b["url"]}
-                      for b in s["books"]],
-        })
-    explore_data = json.dumps({"series": explore_series}, ensure_ascii=False, separators=(",", ":"))
-    explore_data = explore_data.replace("</", "<\\/")
-
-    explore_head = ('<link rel="stylesheet" href="assets/explore/explore.css?v=1">' + "\n"
-                    + '<link rel="modulepreload" href="assets/explore/vendor/three.module.min.js">' + "\n"
-                    + '<link rel="modulepreload" href="assets/explore/main.js?v=1">')
-
-    explore_main = ('<div id="explore-app">' + "\n"
-                    + '  <canvas id="ex-canvas" aria-label="星骸群岛 3D 场景"></canvas>' + "\n"
-                    + '  <noscript><p style="padding:24px;color:#ece6d8">探索模式需要开启 JavaScript。</p></noscript>' + "\n"
-                    + '</div>' + "\n"
-                    + '<script>window.CB_EXPLORE_DATA=' + explore_data + ';</script>' + "\n"
-                    + '<script type="module" src="assets/explore/main.js?v=1"></script>')
-
     category_main = '''  <section class="cat-hero" id="cat-hero"></section>
   <div class="cat-body wrap">
     <aside class="rail" id="rail" aria-label="系列目录"></aside>
@@ -338,14 +309,13 @@ def main():
     </div>
   </div>'''
 
-    def page(mode, cat, title, desc, main_html, search, extra_head=""):
+    def page(mode, cat, title, desc, main_html, search):
         return (TEMPLATE
                 .replace("__TITLE__", title)
                 .replace("__DESC__", desc)
                 .replace("__MODE__", mode)
                 .replace("__CAT__", cat)
                 .replace("__SEARCH__", search)
-                .replace("__EXTRA_HEAD__", extra_head)
                 .replace("__MAIN__", main_html)
                 .replace("__CATS__", cats)
                 .replace("__DATA__", data))
@@ -359,11 +329,6 @@ def main():
         with open(os.path.join(OUT, c["id"] + ".html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(page("category", c["id"], c["name"] + " · Crystal Books", c["desc"],
                          category_main, search_html))
-
-    with open(os.path.join(OUT, "explore.html"), "w", encoding="utf-8", newline="\n") as f:
-        f.write(page("explore", "", "星骸群岛 · 探索模式 · Crystal Books",
-                     "在 3D 异星群岛中漫游，寻找散落在岛上的技术书稿：五座岛、五类书目、昼夜交替。",
-                     explore_main, "", explore_head))
 
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("# Crystal Books\n\n"

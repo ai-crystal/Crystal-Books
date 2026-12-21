@@ -629,25 +629,22 @@ button { font: inherit; color: inherit; }
 
 .notice { position: relative; z-index: 2; }
 .notice-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: flex-start;
-  flex-wrap: wrap;
-  gap: 10px 26px;
-  margin-top: -34px;
-  padding: 18px 26px;
+  gap: 24px;
+  max-width: 940px;
+  margin: -34px auto 0;
+  padding: 14px 24px 14px 26px;
   border-radius: var(--r-lg);
   background: var(--surface);
   border: 1px solid var(--line-soft);
   box-shadow: var(--shadow-2);
 }
 .notice-text {
-  display: block;
-  flex: 1 1 100%;
-  max-width: 96ch;
   margin: 0;
-  font-size: .94rem;
-  line-height: 1.9;
+  font-size: .9rem;
+  line-height: 1.72;
   color: var(--ink-2);
 }
 .notice-text .ok-chip { margin: 0 2px; vertical-align: 1px; }
@@ -672,11 +669,23 @@ button { font: inherit; color: inherit; }
   background: currentColor;
 }
 .notice-count {
-  flex: 0 0 100%;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   margin: 0;
-  font-family: var(--mono);
-  font-size: .8rem;
+  padding-left: 24px;
+  border-left: 1px solid var(--line-soft);
+  font-size: .78rem;
+  line-height: 1.3;
   color: var(--muted);
+  white-space: nowrap;
+}
+.notice-count b {
+  font-family: var(--mono);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ok);
 }
 
 /* ---------- 通用分区 ---------- */
@@ -1500,7 +1509,15 @@ button { font: inherit; color: inherit; }
   .hero-stats div { min-width: 0; flex: 1 1 30%; padding: 13px 14px; }
   .hero-stats dd { font-size: 1.5rem; }
   .series-head { flex-direction: column; align-items: flex-start; }
-  .notice-inner { margin-top: -24px; padding: 16px 18px; }
+  .notice-inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: -24px;
+    padding: 14px 16px;
+  }
+  .notice-text { font-size: .85rem; line-height: 1.65; }
+  .notice-count { padding-left: 0; border-left: 0; font-size: .74rem; }
+  .notice-count b { font-size: 1.05rem; }
   .scroll-cue { display: none; }
   .pet-btn { width: 74px; height: 81px; }
   .pet-bubble { max-width: 178px; margin-bottom: 28px; font-size: .8rem; }
@@ -1546,36 +1563,6 @@ html[data-theme="night"] { --tour-dim: rgba(0, 0, 0, .68); }
 .tour-open svg { width: 16px; height: 16px; color: var(--brand); }
 .tour-open:hover { border-color: var(--brand); transform: translateY(-1px); }
 .tour-open:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-
-/* 探索模式入口（3D 群岛） */
-.explore-open {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 38px;
-  padding: 0 14px 0 11px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: .84rem;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: border-color .25s, transform .3s var(--ease), box-shadow .3s var(--ease);
-}
-.explore-open svg { width: 17px; height: 17px; color: var(--brand); }
-.explore-open:hover {
-  border-color: var(--brand);
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .10);
-}
-.explore-open:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
-
-/* 首页 Hero 里的探索入口：描边风格，不抢主按钮 */
-.ghost.is-explore { display: inline-flex; align-items: center; gap: 8px; }
-.ghost.is-explore svg { width: 17px; height: 17px; }
-
 
 /* 首页说明卡片 */
 .guide { position: relative; z-index: 2; padding-top: 18px; }
