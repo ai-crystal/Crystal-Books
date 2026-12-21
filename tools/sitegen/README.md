@@ -68,3 +68,17 @@ powershell -ExecutionPolicy Bypass -File tools\sitegen\install_task.ps1 -Time "2
   `spec.py` 的 `path` 写完整路径，`check_new.py` 会扫描分类目录下的系列。
 - 输出目录可用环境变量覆盖：`CB_OUT=... python build_site.py`。
 - 提交前会自动忽略 `__pycache__` 与 `update.log`。
+
+## 探索模式（explore.html）
+
+`build_site.py` 会额外生成 `explore.html`：一个 3D 第一人称的“星骸群岛”，
+五座岛对应五个分类，131 本书按系列主题色的光茧散落在岛上，走近点开即可阅读。
+
+- 资源在 `assets/explore/`：`config.js`（岛屿/群系/画质）、`data.js`（注入数据）、
+  `core/`（循环、画质自适应、噪声、程序化纹理）、`world/`（天空、海、地形、植被、书本）、
+  `player/`（相机与输入）、`ui/`（HUD、阅读卡、地图、过场）。
+- three.js r187 本地化在 `assets/explore/vendor/`，只有 explore.html 加载，不影响其他页面。
+- 页面数据由生成器注入 `window.CB_EXPLORE_DATA`，改书不用改 3D 代码。
+- 画质三档（high/mid/low）自动升降，也可用 `?quality=` 或 `?lite` 强制；`?debug=1` 看 drawcall 与帧率；
+  `?t=0.5` 直接看夜景；`?nohints` 跳过首次操作提示。
+- 验收脚本：`verify_explore.py`（本地 Playwright，检查进入/走动/找书/阅读卡/地图/移动端）。

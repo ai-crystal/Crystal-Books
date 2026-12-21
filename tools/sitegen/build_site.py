@@ -241,6 +241,10 @@ def main():
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
         <a class="ghost" href="#all-series">全部系列一览</a>
+        <a class="ghost is-explore" href="explore.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><ellipse cx="12" cy="12" rx="9.6" ry="4.1" transform="rotate(-28 12 12)"/></svg>
+          进入探索模式
+        </a>
       </div>
       <dl class="hero-stats" id="hero-stats"></dl>
     </div>
@@ -298,6 +302,30 @@ def main():
     <div class="all-list" id="all-series-list"></div>
   </section>'''
 
+    # 探索模式：把全部门电压成 {cat, name, theme, books:[{t,o,c,u}]}
+    explore_series = []
+    for s in series:
+        explore_series.append({
+            "cat": s["cat"],
+            "name": s["name"],
+            "theme": s["theme"],
+            "books": [{"t": b["title"], "o": b["one"], "c": b["chapters"], "u": b["url"]}
+                      for b in s["books"]],
+        })
+    explore_data = json.dumps({"series": explore_series}, ensure_ascii=False, separators=(",", ":"))
+    explore_data = explore_data.replace("</", "<\\/")
+
+    explore_head = ('<link rel="stylesheet" href="assets/explore/explore.css?v=1">' + "\n"
+                    + '<link rel="modulepreload" href="assets/explore/vendor/three.module.min.js">' + "\n"
+                    + '<link rel="modulepreload" href="assets/explore/main.js?v=1">')
+
+    explore_main = ('<div id="explore-app">' + "\n"
+                    + '  <canvas id="ex-canvas" aria-label="星骸群岛 3D 场景"></canvas>' + "\n"
+                    + '  <noscript><p style="padding:24px;color:#ece6d8">探索模式需要开启 JavaScript。</p></noscript>' + "\n"
+                    + '</div>' + "\n"
+                    + '<script>window.CB_EXPLORE_DATA=' + explore_data + ';</script>' + "\n"
+                    + '<script type="module" src="assets/explore/main.js?v=1"></script>')
+
     category_main = '''  <section class="cat-hero" id="cat-hero"></section>
   <div class="cat-body wrap">
     <aside class="rail" id="rail" aria-label="系列目录"></aside>
@@ -308,13 +336,14 @@ def main():
     </div>
   </div>'''
 
-    def page(mode, cat, title, desc, main_html, search):
+    def page(mode, cat, title, desc, main_html, search, extra_head=""):
         return (TEMPLATE
                 .replace("__TITLE__", title)
                 .replace("__DESC__", desc)
                 .replace("__MODE__", mode)
                 .replace("__CAT__", cat)
                 .replace("__SEARCH__", search)
+                .replace("__EXTRA_HEAD__", extra_head)
                 .replace("__MAIN__", main_html)
                 .replace("__CATS__", cats)
                 .replace("__DATA__", data))
@@ -328,6 +357,11 @@ def main():
         with open(os.path.join(OUT, c["id"] + ".html"), "w", encoding="utf-8", newline="\n") as f:
             f.write(page("category", c["id"], c["name"] + " · Crystal Books", c["desc"],
                          category_main, search_html))
+
+    with open(os.path.join(OUT, "explore.html"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(page("explore", "", "星骸群岛 · 探索模式 · Crystal Books",
+                     "在 3D 异星群岛中漫游，寻找散落在岛上的技术书稿：五座岛、五类书目、昼夜交替。",
+                     explore_main, "", explore_head))
 
     with open(os.path.join(OUT, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("# Crystal Books\n\n"
