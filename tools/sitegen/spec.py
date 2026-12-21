@@ -835,8 +835,8 @@ SERIES.append({
         "想做机械臂、足式或人形机器人：读第六册，机械臂看运动学、动力学与力控，足式看 ZMP、步态、全身控制与强化学习。",
     ],
     "theme": "#16636b",
-    "site": "",
-    "repo": "",
+    "site": "https://ai-crystal.github.io/Control-System-Technology/",
+    "repo": "https://github.com/ai-crystal/Control-System-Technology",
     "order": ["intro", "signals", "control", "balance", "drone", "robot"],
     "titles": {
         "intro": "自动控制入门",
@@ -873,7 +873,7 @@ SERIES.append({
         "要动手算大规模矩阵、关心数值结果可不可信：读第六册，重点看条件数、LU 与 QR、共轭梯度与随机化 SVD。",
     ],
     "theme": "#3d4a8c",
-    "site": "https://ai-crystal.github.io/Matrix-Analysis",
+    "site": "https://ai-crystal.github.io/Matrix-Analysis/",
     "repo": "https://github.com/ai-crystal/Matrix-Analysis",
     "order": ["intro", "geometry", "spectrum", "jacobian", "pca", "numerical"],
     "titles": {
