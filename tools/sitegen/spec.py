@@ -911,8 +911,8 @@ SERIES.append({
         "关心前沿：读第一册第 17 章与第二册第 19、20 章，看可伸缩编码、点云与学习型编码走到了哪一步。",
     ],
     "theme": "#7a3b6a",
-    "site": "",
-    "repo": "",
+    "site": "https://ai-crystal.github.io/Image-and-Video-Encoding-and-Decoding/",
+    "repo": "https://github.com/ai-crystal/Image-and-Video-Encoding-and-Decoding",
     "order": ["intro", "pro"],
     "titles": {
         "intro": "图像视频编解码技术入门",
