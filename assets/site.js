@@ -166,8 +166,11 @@
   /* ---------- 分类页 ---------- */
 
   function bookCard(b, j, accent) {
+    var mark = b.reviewed
+      ? '<span class="ok">已人工审核</span>'
+      : '<span class="ng">未人工审核</span>';
     var cover = '<div class="book-cover"><span class="no">' + pad(j + 1) + '</span>' +
-      (b.reviewed ? '<span class="ok">已人工审核</span>' : '') + '</div>';
+      mark + '</div>';
     var meta = b.chapters ? '<span>' + b.chapters + ' 章</span>' : '';
     if (b.available) {
       return '<a class="book" data-j="' + j + '" href="' + esc(b.url) + '" target="_blank" rel="noopener" style="--accent:' + esc(accent) + '">' +
