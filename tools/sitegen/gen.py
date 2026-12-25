@@ -219,6 +219,8 @@ INDEX = r'''<!DOCTYPE html>
     @media (max-width: 768px) {
       .markdown-section { padding: 20px 18px 60px; }
     }
+  /* 分页按钮：让点击目标落在 <a> 上，否则点「下一章」文字不会回到开头（提示词踩坑 51） */
+  .pagination-item a * { pointer-events: none; }
   </style>
 </head>
 <body>
